@@ -123,9 +123,9 @@ export STARSHIP_CONFIG="$OUT/starship.toml"
 export LG_CONFIG_FILE="$OUT/lazygit.yml"
 export BAT_THEME="Theme"
 source "$OUT/fzf.zsh"
-# The image logo needs the kitty graphics protocol (ghostty); other terminals get the built-in logo
+# The image logo needs the kitty graphics protocol (ghostty, Rex); other terminals get the built-in logo
 fastfetch() {
-  if [[ \$TERM_PROGRAM == ghostty ]]; then
+  if [[ \$TERM_PROGRAM == (ghostty|rex) ]]; then
     command fastfetch -c $OUT/fastfetch.jsonc "\$@"
   elif [[ \$OSTYPE == darwin* ]]; then
     command fastfetch -c $OUT/fastfetch.jsonc --logo macos "\$@"
