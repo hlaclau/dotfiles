@@ -50,13 +50,14 @@
       # to remove anything not listed here.
       cleanup = "none";
     };
-    taps = [ "epk/epk" ];
-    brews = [ ];
+    taps = [ "atlassian/acli" ];
+    brews = [ "atlassian/acli/acli" ];
     casks = [
+      "discord"
       "dockey"
       "claude-code"
       "visual-studio-code"
-      "font-sf-mono-nerd-font"
+      "moonfin"
       "ghostty"
       "omniwm"
       "firefox"
