@@ -1,6 +1,6 @@
 window-decoration = true
 font-thicken = true
-# SF Mono from Homebrew
-font-family = SFMono Nerd Font
+# JetBrains Mono (installed by nix-darwin)
+font-family = JetBrainsMono Nerd Font
 macos-option-as-alt = true
 keybind = super+t=ignore
