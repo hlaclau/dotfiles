@@ -20,6 +20,7 @@
     fzf
     gdu
     gh
+    gnupg
     lazydocker
     lazygit
     mise
