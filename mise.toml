@@ -25,17 +25,17 @@ description = "Switch the color theme: mise run theme <name> (no name lists the 
 run = "./scripts/theme.sh"
 
 [tasks.install]
-description = "Install packages for the current OS (Brewfile on mac, pacman/AUR on arch)"
+description = "Install packages for the current OS (nix-darwin on mac, pacman/AUR on arch)"
 run = '''
 case "$(uname -s)" in
-  Darwin) mise run brew:install ;;
+  Darwin) mise run nix:switch ;;
   Linux) mise run arch:install ;;
 esac
 '''
 
-[tasks."brew:install"]
-description = "Install packages from Brewfile"
-run = "brew bundle install --file=mac/.config/homebrew/Brewfile"
+[tasks."nix:switch"]
+description = "Apply the nix-darwin + home-manager config (packages, brew casks, macOS defaults)"
+run = "sudo darwin-rebuild switch --flake .#macbook"
 
 [tasks."arch:install"]
 description = "Install pacman and AUR packages from packages/arch"
