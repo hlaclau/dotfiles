@@ -48,6 +48,6 @@
         ];
       };
 
-      # NixOS later: add nixosConfigurations.<host> importing the same ./nix/home modules.
+      # NixOS later: add nixosConfigurations.<host> importing the same ./nix/modules.
     };
 }

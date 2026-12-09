@@ -1,8 +1,9 @@
 # Shared between macOS, Arch and (later) NixOS.
-# Dotfiles themselves are still managed by stow for now; this only installs packages.
-# Migrate configs gradually with xdg.configFile / programs.* once a tool is ready.
+# Packages here; the dotfile symlinks live in ./dotfiles.nix.
 { pkgs, lib, user, ... }:
 {
+  imports = [ ./dotfiles.nix ];
+
   home.username = user;
   home.homeDirectory = lib.mkDefault (
     if pkgs.stdenv.hostPlatform.isDarwin then "/Users/${user}" else "/home/${user}"
@@ -29,7 +30,6 @@
     ripgrep
     rtk
     starship
-    stow
     tree-sitter
     yazi
     zoxide
