@@ -214,8 +214,9 @@ EOT
 
 # Hyprland, hyprlock, quickshell, Kvantum and GTK (Arch desktop only)
 apply_desktop() {
-  [ "$(uname -s)" = Linux ] && [ -d "$DOTFILES/arch/.config/hypr" ] || return 0
-  ARCH="$DOTFILES/arch/.config"
+  [ "$(uname -s)" = Linux ] && [ -d "$DOTFILES/home/config/hypr" ] || return 0
+  ARCH="$DOTFILES/home/config"
+  mkdir -p "$ARCH/gtk-3.0" "$ARCH/gtk-4.0" "$ARCH/xsettingsd"
 
   write_palette_json
   rgba() { slot "$1" | sed 's/^#//'; }
@@ -322,12 +323,12 @@ apply_gtk() {
     "$ARCH/gtk-3.0/gtk.css.tmp" > "$ARCH/gtk-3.0/gtk.css"
   rm -f "$ARCH/gtk-3.0/gtk.css.tmp"
 
-  # ~/.config/gtk-3.0 is a real directory when it holds other files (bookmarks), so stow links
-  # files one by one and does not know about the generated gtk.css yet
+  # ~/.config/gtk-3.0 is a real directory when it holds other files (bookmarks), so it is not
+  # linked as a whole directory and does not know about the generated gtk.css yet
   cfg="$HOME/.config/gtk-3.0"
   if [ -d "$cfg" ] && [ ! -L "$cfg" ] && [ ! -e "$cfg/gtk.css" ] && [ ! -L "$cfg/gtk.css" ]; then
     case "$DOTFILES" in
-      "$HOME"/*) ln -s "../..${DOTFILES#"$HOME"}/arch/.config/gtk-3.0/gtk.css" "$cfg/gtk.css" ;;
+      "$HOME"/*) ln -s "../..${DOTFILES#"$HOME"}/home/config/gtk-3.0/gtk.css" "$cfg/gtk.css" ;;
       *) ln -s "$ARCH/gtk-3.0/gtk.css" "$cfg/gtk.css" ;;
     esac
   fi
@@ -350,13 +351,13 @@ apply() {
   mkdir -p "$OUT"
 
   # From the checked-in Mocha configs
-  recolor "$DOTFILES/shared/.config/starship.toml" "$OUT/starship.toml"
-  recolor "$DOTFILES/shared/.config/lazygit/config.yml" "$OUT/lazygit.yml"
-  recolor "$DOTFILES/shared/.config/fastfetch/config.jsonc" "$OUT/fastfetch.jsonc"
-  recolor "$DOTFILES/shared/.config/bat/themes/CatppuccinMocha.tmTheme" "$DOTFILES/shared/.config/bat/themes/Theme.tmTheme"
-  recolor "$DOTFILES/shared/.config/btop/themes/catppuccin_mocha.theme" "$DOTFILES/shared/.config/btop/themes/theme_current.theme"
-  mkdir -p "$DOTFILES/shared/.config/yazi/flavors/theme.yazi"
-  recolor "$TEMPLATES/yazi-flavor.toml" "$DOTFILES/shared/.config/yazi/flavors/theme.yazi/flavor.toml"
+  recolor "$DOTFILES/home/config/starship.toml" "$OUT/starship.toml"
+  recolor "$DOTFILES/home/config/lazygit/config.yml" "$OUT/lazygit.yml"
+  recolor "$DOTFILES/home/config/fastfetch/config.jsonc" "$OUT/fastfetch.jsonc"
+  recolor "$DOTFILES/home/config/bat/themes/CatppuccinMocha.tmTheme" "$DOTFILES/home/config/bat/themes/Theme.tmTheme"
+  recolor "$DOTFILES/home/config/btop/themes/catppuccin_mocha.theme" "$DOTFILES/home/config/btop/themes/theme_current.theme"
+  mkdir -p "$DOTFILES/home/config/yazi/flavors/theme.yazi"
+  recolor "$TEMPLATES/yazi-flavor.toml" "$DOTFILES/home/config/yazi/flavors/theme.yazi/flavor.toml"
 
   # Straight from the palette
   write_ghostty
