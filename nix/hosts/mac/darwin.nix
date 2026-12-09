@@ -49,6 +49,7 @@
       autohide-time-modifier = 0.0;
       wvous-br-corner = 14; # bottom-right hot corner: Quick Note
       tilesize = 48;
+      persistent-apps = [ ]; # nothing pinned
       show-recents = false;
       mru-spaces = false; # keep spaces in a fixed order
     };
