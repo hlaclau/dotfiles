@@ -34,8 +34,20 @@ esac
 '''
 
 [tasks."nix:switch"]
-description = "Apply the nix-darwin + home-manager config (packages, brew casks, macOS defaults)"
-run = "sudo darwin-rebuild switch --flake .#macbook"
+description = "Apply the nix-darwin + home-manager config (packages, brew casks, macOS defaults), macOS only for now"
+run = '''
+case "$(uname -s)" in
+  Darwin) sudo darwin-rebuild switch --flake .#macbook ;;
+  Linux)
+    echo "nix:switch only supports macOS for now (the Arch home-manager output is untested)" >&2
+    exit 1
+    ;;
+  *)
+    echo "Unsupported OS: $(uname -s)" >&2
+    exit 1
+    ;;
+esac
+'''
 
 [tasks."arch:install"]
 description = "Install pacman and AUR packages from packages/arch"
