@@ -31,8 +31,8 @@
             home-manager.backupFileExtension = "hm-bak";
             home-manager.extraSpecialArgs = { inherit user; };
             home-manager.users.${user}.imports = [
-              ./nix/home/common.nix
-              ./nix/home/darwin.nix
+              ./nix/modules/common.nix
+              ./nix/modules/darwin.nix
             ];
           }
         ];
@@ -43,8 +43,8 @@
         pkgs = nixpkgs.legacyPackages.x86_64-linux;
         extraSpecialArgs = { inherit user; };
         modules = [
-          ./nix/home/common.nix
-          ./nix/home/linux.nix
+          ./nix/modules/common.nix
+          ./nix/modules/linux.nix
         ];
       };
 
