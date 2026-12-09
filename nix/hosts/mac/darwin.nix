@@ -11,6 +11,12 @@
 
   users.users.${user}.home = "/Users/${user}";
 
+  networking = {
+    hostName = "macbook";
+    computerName = "macbook";
+    localHostName = "macbook";
+  };
+
   programs.zsh.enable = true;
 
   # Link the zsh plugins into /etc/profiles/per-user/<user>/share (sourced by ~/.zshrc)
@@ -26,17 +32,41 @@
     NSGlobalDomain = {
       ApplePressAndHoldEnabled = false;
       AppleInterfaceStyle = "Dark";
+      AppleShowAllExtensions = true;
+      # Fast key repeat (lower is faster)
+      KeyRepeat = 2;
+      InitialKeyRepeat = 15;
+      # No auto-correct style text substitutions
+      NSAutomaticCapitalizationEnabled = false;
+      NSAutomaticPeriodSubstitutionEnabled = false;
+      NSAutomaticQuoteSubstitutionEnabled = false;
+      NSAutomaticDashSubstitutionEnabled = false;
+      NSAutomaticSpellingCorrectionEnabled = false;
     };
     dock = {
       autohide = true;
       autohide-delay = 0.0;
       autohide-time-modifier = 0.0;
       wvous-br-corner = 14; # bottom-right hot corner: Quick Note
+      tilesize = 48;
+      show-recents = false;
+      mru-spaces = false; # keep spaces in a fixed order
+    };
+    screencapture = {
+      location = "~/Pictures";
+      type = "png";
+    };
+    menuExtraClock = {
+      Show24Hour = true;
+      ShowSeconds = true;
     };
     finder = {
       ShowExternalHardDrivesOnDesktop = true;
       ShowHardDrivesOnDesktop = false;
       ShowRemovableMediaOnDesktop = true;
+      FXPreferredViewStyle = "Nlsv"; # list view
+      ShowStatusBar = true;
+      FXEnableExtensionChangeWarning = false;
       ShowPathbar = true;
       AppleShowAllFiles = true;
       _FXSortFoldersFirst = true;
