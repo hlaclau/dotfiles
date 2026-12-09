@@ -23,8 +23,20 @@
   ];
 
   system.defaults = {
-    NSGlobalDomain.ApplePressAndHoldEnabled = false;
+    NSGlobalDomain = {
+      ApplePressAndHoldEnabled = false;
+      AppleInterfaceStyle = "Dark";
+    };
+    dock = {
+      autohide = true;
+      autohide-delay = 0.0;
+      autohide-time-modifier = 0.0;
+      wvous-br-corner = 14; # bottom-right hot corner: Quick Note
+    };
     finder = {
+      ShowExternalHardDrivesOnDesktop = true;
+      ShowHardDrivesOnDesktop = false;
+      ShowRemovableMediaOnDesktop = true;
       ShowPathbar = true;
       AppleShowAllFiles = true;
       _FXSortFoldersFirst = true;
