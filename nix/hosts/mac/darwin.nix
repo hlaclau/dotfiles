@@ -22,7 +22,6 @@
     nerd-fonts.geist-mono
   ];
 
-  # Replaces scripts/macos-utilities.sh (run `darwin-rebuild switch` instead).
   system.defaults = {
     NSGlobalDomain.ApplePressAndHoldEnabled = false;
     finder = {
@@ -36,8 +35,8 @@
         DSDontWriteNetworkStores = true;
         DSDontWriteUSBStores = true;
       };
-      "com.apple.AppleMultitouchTrackpad".Clicking = true;
     };
+    trackpad.Clicking = true;
   };
 
   # Brew stays for what nixpkgs lacks or ships badly on macOS (GUI apps, odd taps).
