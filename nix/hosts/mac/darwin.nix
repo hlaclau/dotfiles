@@ -100,6 +100,8 @@
       "visual-studio-code"
       "moonfin"
       "ghostty"
+      "rider"
+      "rustrover"
       "omniwm"
       "firefox"
       "obsidian"
