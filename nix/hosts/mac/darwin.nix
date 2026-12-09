@@ -96,7 +96,6 @@
     brews = [ "atlassian/acli/acli" ];
     casks = [
       "discord"
-      "dockey"
       "claude-code"
       "visual-studio-code"
       "moonfin"
