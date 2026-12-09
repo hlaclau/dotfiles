@@ -9,6 +9,9 @@
 //   overlay0 #6c7086  38;2;108;112;134
 {
     "logo": {
+        "type": "auto",
+        "source": "~/.config/fastfetch/akemi.png",
+        "height": 16,
         "padding": {
             "top": 1,
             "left": 2,
