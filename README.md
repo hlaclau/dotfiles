@@ -6,7 +6,7 @@ Dotfiles for macOS and Arch Linux, themed with Catppuccin Mocha by default and s
 
 ```
 shared/     stowed everywhere: zsh, nvim, ghostty, starship, lazygit, fastfetch, btop, bat, mpv, yazi, ideavim
-mac/        stowed on macOS:   omniwm, homebrew (Brewfile)
+mac/        stowed on macOS:   omniwm
 arch/       stowed on Arch:    hyprland, hyprlock, hypridle, hyprpaper, quickshell, gtk, qt (qt6ct + Kvantum), xsettingsd
 packages/   package lists (not stowed): arch/pacman.txt, arch/aur.txt
 system/     system files (not stowed): sddm login theme config, reflector, zram
@@ -39,7 +39,7 @@ macOS is the source of truth: when both systems configure the same tool, the mac
 ## Prerequisites
 
 - Git, [Stow](https://www.gnu.org/software/stow/) and [mise](https://mise.jdx.dev)
-- macOS: [Homebrew](https://brew.sh)
+- macOS: [Determinate Nix](https://determinate.systems/nix-installer) and [Homebrew](https://brew.sh) (nix-darwin installs casks through it)
 - Arch: `base-devel` (used to bootstrap `yay`)
 
 ## Installation
@@ -59,7 +59,7 @@ macOS is the source of truth: when both systems configure the same tool, the mac
    mise run stow
    ```
 
-3. Install packages (Brewfile on macOS, pacman + AUR on Arch):
+3. Install packages (`darwin-rebuild switch` on macOS through the flake, pacman + AUR on Arch):
 
    ```sh
    mise run install
@@ -75,13 +75,6 @@ macOS is the source of truth: when both systems configure the same tool, the mac
 
    ```sh
    mise run arch:system
-   ```
-
-5. On macOS, set Homebrew's zsh as your shell:
-
-   ```sh
-   sudo sh -c 'echo $(brew --prefix)/bin/zsh >> /etc/shells'
-   chsh -s $(brew --prefix)/bin/zsh
    ```
 
 ## Hyprland desktop
@@ -112,7 +105,7 @@ Run `mise tasks` to list all available tasks.
 | `mise run stow:check` | Dry run: show what stow would do |
 | `mise run unstow` | Remove all dotfile symlinks |
 | `mise run install` | Install packages for the current OS |
-| `mise run brew:install` | Install packages from the Brewfile |
+| `mise run nix:switch` | Apply the nix-darwin config (packages, casks, macOS defaults) |
 | `mise run arch:install` | Install pacman and AUR packages |
 | `mise run arch:sddm` | Apply the Catppuccin config to the SilentSDDM login theme |
 | `mise run scripts:macos-utilities` | Apply macOS defaults (Finder, trackpad, keyboard) |
