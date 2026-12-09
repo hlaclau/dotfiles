@@ -2,23 +2,10 @@
 description = "Fetch git submodules (wallpapers)"
 run = "git submodule update --init --recursive"
 
-[tasks.stow]
-description = "Stow shared dotfiles + the ones for the current OS (mac or arch)"
+[tasks."theme:apply"]
+description = "Apply the current theme (generated files in ~/.config/theme and the themed configs)"
 depends = ["submodules"]
-run = "./scripts/stow.sh && ./scripts/theme.sh apply"
-
-[tasks."stow:restow"]
-description = "Restow dotfiles (refresh symlinks)"
-depends = ["submodules"]
-run = "./scripts/stow.sh --restow && ./scripts/theme.sh apply"
-
-[tasks."stow:check"]
-description = "Dry run: show what stow would do without touching anything"
-run = "./scripts/stow.sh --simulate --verbose"
-
-[tasks.unstow]
-description = "Remove all dotfile symlinks"
-run = "./scripts/stow.sh --delete"
+run = "./scripts/theme.sh apply"
 
 [tasks.theme]
 description = "Switch the color theme: mise run theme <name> (no name lists the themes)"
@@ -34,7 +21,7 @@ esac
 '''
 
 [tasks."nix:switch"]
-description = "Apply the nix-darwin + home-manager config (packages, brew casks, macOS defaults), macOS only for now"
+description = "Apply the nix-darwin + home-manager config (packages, dotfile symlinks, brew casks, macOS defaults), macOS only for now"
 run = '''
 case "$(uname -s)" in
   Darwin) sudo darwin-rebuild switch --flake .#macbook ;;
