@@ -108,7 +108,6 @@ Run `mise tasks` to list all available tasks.
 | `mise run nix:switch` | Apply the nix-darwin config (packages, casks, macOS defaults) |
 | `mise run arch:install` | Install pacman and AUR packages |
 | `mise run arch:sddm` | Apply the Catppuccin config to the SilentSDDM login theme |
-| `mise run scripts:macos-utilities` | Apply macOS defaults (Finder, trackpad, keyboard) |
 
 ## Updating
 

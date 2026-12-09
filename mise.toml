@@ -48,7 +48,3 @@ run = "./scripts/arch-sddm.sh"
 [tasks."arch:system"]
 description = "Apply mirror refresh, zram, trim and snapper snapshots (sudo)"
 run = "./scripts/arch-system.sh"
-
-[tasks."scripts:macos-utilities"]
-description = "Apply macOS utility defaults (Finder, trackpad, keyboard)"
-run = "sh scripts/macos-utilities.sh"
