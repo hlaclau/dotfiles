@@ -1,13 +1,15 @@
 # macOS-specific shell setup, sourced by ~/.zshrc
 
-BREW_PREFIX="$(brew --prefix)"
-
 # Configure pnpm
 export PNPM_HOME="$HOME/Library/pnpm"
 
-# Locations used by ~/.zshrc for completions and plugins
-ZSH_SITE_FUNCTIONS="$BREW_PREFIX/share/zsh/site-functions"
-ZSH_PLUGINS_DIR="$BREW_PREFIX/share"
+# Locations used by ~/.zshrc for completions and plugins (installed by nix-darwin)
+NIX_PROFILE_SHARE="/etc/profiles/per-user/$USER/share"
+ZSH_SITE_FUNCTIONS="$NIX_PROFILE_SHARE/zsh/site-functions"
+ZSH_PLUGINS_DIR="$NIX_PROFILE_SHARE"
+
+# Completions of the remaining Homebrew packages (casks, brew itself)
+[[ -d /opt/homebrew/share/zsh/site-functions ]] && fpath+=(/opt/homebrew/share/zsh/site-functions)
 
 alias sb="brew services restart sketchybar"
 
