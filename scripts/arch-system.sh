@@ -17,7 +17,6 @@ sudo udevadm trigger --subsystem-match=hidraw
 
 # Remove the Chrome theme policy left by older versions of this script (it makes Chrome show "managed by your organization")
 sudo rm -rf /etc/opt/chrome/policies/managed/theme.json
-THEME_NO_WALLPAPER=1 "$DOTFILES/scripts/theme.sh" apply
 
 sudo systemctl daemon-reload
 sudo systemctl start systemd-zram-setup@zram0.service || true
