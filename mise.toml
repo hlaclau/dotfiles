@@ -2,15 +2,6 @@
 description = "Fetch git submodules (wallpapers)"
 run = "git submodule update --init --recursive"
 
-[tasks."theme:apply"]
-description = "Apply the current theme (generated files in ~/.config/theme and the themed configs)"
-depends = ["submodules"]
-run = "./scripts/theme.sh apply"
-
-[tasks.theme]
-description = "Switch the color theme: mise run theme <name> (no name lists the themes)"
-run = "./scripts/theme.sh"
-
 [tasks.install]
 description = "Install packages for the current OS (nix-darwin on mac, pacman/AUR on arch)"
 run = '''
