@@ -1,6 +1,6 @@
 # my dotfiles
 
-Dotfiles for macOS and Arch Linux, themed with Catppuccin Mocha by default and switchable with `mise run theme`. Packages and the dotfile symlinks are managed by a Nix flake (nix-darwin + Home Manager on macOS, standalone Home Manager on Arch), and [mise](https://mise.jdx.dev) tasks wrap the common commands.
+Dotfiles for macOS and Arch Linux, themed with Catppuccin Mocha. Packages and the dotfile symlinks are managed by a Nix flake (nix-darwin + Home Manager on macOS, standalone Home Manager on Arch), and [mise](https://mise.jdx.dev) tasks wrap the common commands.
 
 ## Layout
 
@@ -25,20 +25,13 @@ When a tool needs per-OS settings, the shared config includes a `platform` file 
 
 macOS is the source of truth: when both systems configure the same tool, the macOS version goes in `home/config`.
 
-## Themes
+## Theme
 
-`mise run theme` lists the themes and `mise run theme <name>` switches to one: Catppuccin (mocha, latte), Rosé Pine, Gruvbox, Tokyo Night, Nord, Dracula, Everforest, Kanagawa, Ayu Mirage, Poimandres, Osaka Jade, Void, One Dark Pro, Blue Hour and Magical Girl (a pastel white theme made for this repo). `mise run theme:apply` applies the current theme (Catppuccin Mocha on a fresh checkout).
-
-- `themes/palettes/<name>.palette` holds the colors of a theme, using the Catppuccin slot names (`base`, `text`, `mauve`, ...). quickshell switches to the theme's wallpaper: `wallpapers/themes/<theme>.<ext>` (in the submodule) if you put one there, otherwise the file in `wallpapers/` named by the `wallpaper` line of the palette (`THEME_NO_WALLPAPER=1 mise run theme <name>` keeps the current one). To add a theme, copy a palette and change the hex values and the wallpaper.
-- The checked-in configs are Catppuccin Mocha. `scripts/theme.sh` swaps every Mocha color for the same slot of the new palette and writes the result to `~/.config/theme/` (starship, lazygit, fastfetch, fzf, ghostty, nvim palette) or to gitignored files in the config dir of tools that only read their own (bat, btop, yazi). `.zshrc` and the ghostty config pick these up and fall back to Mocha when they are missing.
-- neovim installs the colorscheme plugin of the current theme on its next start, which updates `lazy-lock.json`.
-- Open a new shell for the prompt, lazygit and fzf. ghostty and btop reload on their own, nvim and yazi need a restart.
-- On Arch it also themes: quickshell (reads `~/.config/theme/palette.json` and follows changes live), hyprland (borders and shadow, reloaded with `hyprctl reload`), hyprlock (recolored copy, started with `-c`), Kvantum (the Mocha Kvantum theme recolored into the gitignored `theme-current`). SDDM is themed by `mise run arch:sddm`, which recolors its config for the current theme.
-- GTK (Thunar, GTK 3 and 4 apps): the built-in Adwaita theme recolored from the palette, no GTK theme package needed. GTK 3 ignores color overrides on its Adwaita, so `themes/templates/gtk3.css` (written in Mocha, recolored like the other configs) becomes the generated `gtk.css` with real widget rules; GTK 4 / libadwaita take named colors. The `gsettings` GTK theme is set to Adwaita and the icons switch between Papirus-Dark and Papirus-Light. Apps pick it up when they start (`thunar -q` restarts Thunar); the cursor and the arch:sddm wallpaper stay as they are.
+Everything is Catppuccin Mocha, written directly in each tool's config: starship, lazygit, fastfetch, fzf (`home/zshrc`), ghostty, bat, btop, yazi (`flavors/catppuccin-mocha.yazi`), neovim, quickshell (`Theme.qml`), hyprland, hyprlock, Kvantum (`catppuccin-mocha-mauve`) and GTK (Adwaita recolored in `gtk-3.0/gtk.css` and `gtk-4.0/gtk.css`, no GTK theme package needed; icons are Papirus-Dark). SDDM is themed by `mise run arch:sddm`.
 
 ## Neovim
 
-`home/config/nvim` is a [LazyVim](https://www.lazyvim.org) config with the colorscheme of the current theme (Catppuccin Mocha by default). Language extras (LSP, treesitter, formatters, linters) are imported in `lua/config/lazy.lua`: Markdown, JavaScript/TypeScript, JSON, Go, Rust, C# and Terraform. Mason installs the language servers on first launch, which needs `node`/`npm`, `go`, `cargo` and `dotnet` on the `PATH` (e.g. through mise). `:LazyHealth` and `:Mason` show what is missing.
+`home/config/nvim` is a [LazyVim](https://www.lazyvim.org) config with the Catppuccin Mocha colorscheme. Language extras (LSP, treesitter, formatters, linters) are imported in `lua/config/lazy.lua`: Markdown, JavaScript/TypeScript, JSON, Go, Rust, C# and Terraform. Mason installs the language servers on first launch, which needs `node`/`npm`, `go`, `cargo` and `dotnet` on the `PATH` (e.g. through mise). `:LazyHealth` and `:Mason` show what is missing.
 
 ## Prerequisites
 
@@ -62,10 +55,10 @@ macOS is the source of truth: when both systems configure the same tool, the mac
    mise run install
    ```
 
-3. Apply the current theme and fetch the submodules:
+3. Fetch the submodules:
 
    ```sh
-   mise run theme:apply
+   mise run submodules
    ```
 
 4. On Arch, apply the login screen theme (needs [SilentSDDM](https://github.com/uiriansan/SilentSDDM) installed):
@@ -89,7 +82,6 @@ The Arch setup runs Hyprland with a Lua config (`home/config/hypr/hyprland.lua`,
 - **Top bar**: a solid strip the island grows out of, with rounded screen corners. Workspaces with app icons, the focused window, weather, CPU/RAM/GPU rings, tray, network/audio/notifications and the date. Hover a chip for details: graphs, a forecast, volume sliders, a calendar.
 - **App launcher**: a full-screen grid of every app with search, most used first: `SUPER + Space`. Prefixes switch modes: `=` calc, `>` run, `?` web, `:` emoji, `/` files, `@` windows.
 - **Wallpaper picker**: your collection plus wallhaven.cc search; downloads go to `~/Pictures/Wallpapers`, and the choice per screen is remembered: `SUPER + W`.
-- **Theme picker**: cards with the palette of every theme, Enter or a click applies it with `scripts/theme.sh` (see Themes): `SUPER + SHIFT + W`, or `qs ipc call themes set <id>`.
 - **Screens** (overlay panel, `SUPER + SHIFT + P`): switch each monitor on or off, keep only one, or mirror one on another (for a console or a work pc). It applies live through `hyprctl eval` and `Restore` goes back to `hyprland.lua`; the last screen can't be turned off.
 
 Press `SUPER + /` for a searchable list of every keybind.
@@ -103,7 +95,6 @@ Run `mise tasks` to list all available tasks.
 | Task | Description |
 |------|-------------|
 | `mise run submodules` | Fetch git submodules (recursive) |
-| `mise run theme:apply` | Fetch submodules, then apply the current theme |
 | `mise run install` | Install packages for the current OS (on macOS: `nix:switch`) |
 | `mise run nix:switch` | Apply the nix-darwin config (packages, casks, macOS defaults) |
 | `mise run arch:install` | Install pacman and AUR packages |
@@ -114,6 +105,6 @@ Run `mise tasks` to list all available tasks.
 ```sh
 cd ~/dotfiles
 git pull
-mise run theme:apply   # also updates submodules
+mise run submodules
 mise run install
 ```
