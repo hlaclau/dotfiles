@@ -185,7 +185,7 @@ Singleton {
         onExited: next()
     }
 
-    // The per-theme wallpapers are what theme.sh switches to, so they stay
+    // The per-theme wallpapers of the submodule are kept
     function deletable(path) {
         return !path.startsWith(themeDir + "/");
     }

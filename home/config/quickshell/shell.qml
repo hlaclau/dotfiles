@@ -9,7 +9,6 @@ import Quickshell.Io
 // Top bar, bottom dock, dynamic island with its control center overlay, workspace overview, app launcher, keybind cheatsheet,
 // and wallpaper picker, one of each per screen. Control them with `qs ipc call island <fn>`,
 // `qs ipc call wallpaper <toggle|random|set PATH|search QUERY>`,
-// `qs ipc call themes <toggle|set ID>` and
 // `qs ipc call <overview|launcher|keybinds> toggle`.
 ShellRoot {
     Variants {
@@ -89,29 +88,6 @@ ShellRoot {
 
         function toggle(): void {
             keybindsOpen = !keybindsOpen;
-        }
-    }
-
-    property bool themesOpen: false
-
-    Variants {
-        model: Quickshell.screens
-
-        ThemePicker {
-            open: themesOpen
-            onCloseRequested: themesOpen = false
-        }
-    }
-
-    IpcHandler {
-        target: "themes"
-
-        function toggle(): void {
-            themesOpen = !themesOpen;
-        }
-        // Apply a theme by id (see `scripts/theme.sh list`)
-        function set(id: string): void {
-            Themes.apply(id);
         }
     }
 
