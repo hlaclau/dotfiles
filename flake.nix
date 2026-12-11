@@ -48,6 +48,25 @@
         ];
       };
 
-      # NixOS later: add nixosConfigurations.<host> importing the same ./nix/modules.
+      # NixOS: sudo nixos-rebuild switch --flake .#nixos
+      nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
+        specialArgs = { inherit user; };
+        modules = [
+          ./nix/hosts/nixos/configuration.nix
+          home-manager.nixosModules.home-manager
+          {
+            home-manager.useGlobalPkgs = true;
+            home-manager.useUserPackages = true;
+            home-manager.backupFileExtension = "hm-bak";
+            home-manager.extraSpecialArgs = { inherit user; };
+            home-manager.users.${user}.imports = [
+              ./nix/modules/common.nix
+              ./nix/modules/linux.nix
+              ./nix/modules/linux-desktop.nix
+            ];
+          }
+        ];
+      };
     };
 }
