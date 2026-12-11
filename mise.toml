@@ -12,22 +12,28 @@ description = "Switch the color theme: mise run theme <name> (no name lists the 
 run = "./scripts/theme.sh"
 
 [tasks.install]
-description = "Install packages for the current OS (nix-darwin on mac, pacman/AUR on arch)"
+description = "Install packages for the current OS (nix-darwin on mac, nixos-rebuild on NixOS, pacman/AUR on arch)"
 run = '''
 case "$(uname -s)" in
   Darwin) mise run nix:switch ;;
-  Linux) mise run arch:install ;;
+  Linux)
+    if [ -e /etc/NIXOS ]; then mise run nix:switch; else mise run arch:install; fi
+    ;;
 esac
 '''
 
 [tasks."nix:switch"]
-description = "Apply the nix-darwin + home-manager config (packages, dotfile symlinks, brew casks, macOS defaults), macOS only for now"
+description = "Apply the Nix config: nix-darwin on macOS, nixos-rebuild on NixOS (override the host with HOST=name)"
 run = '''
 case "$(uname -s)" in
   Darwin) sudo darwin-rebuild switch --flake .#macbook ;;
   Linux)
-    echo "nix:switch only supports macOS for now (the Arch home-manager output is untested)" >&2
-    exit 1
+    if [ -e /etc/NIXOS ]; then
+      sudo nixos-rebuild switch --flake ".#${HOST:-nixos}"
+    else
+      echo "nix:switch on non-NixOS Linux: use 'home-manager switch --flake .#arch' (untested)" >&2
+      exit 1
+    fi
     ;;
   *)
     echo "Unsupported OS: $(uname -s)" >&2
@@ -48,3 +54,7 @@ run = "./scripts/arch-sddm.sh"
 [tasks."arch:system"]
 description = "Apply mirror refresh, zram, trim and snapper snapshots (sudo)"
 run = "./scripts/arch-system.sh"
+
+[tasks."nix:build"]
+description = "Build the NixOS config without activating it (checks it before an install)"
+run = "nix build --no-link .#nixosConfigurations.${HOST:-nixos}.config.system.build.toplevel"
