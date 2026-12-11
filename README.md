@@ -1,6 +1,6 @@
 # my dotfiles
 
-Dotfiles for macOS and Arch Linux, themed with Catppuccin Mocha by default and switchable with `mise run theme`. Packages and the dotfile symlinks are managed by a Nix flake (nix-darwin + Home Manager on macOS, standalone Home Manager on Arch), and [mise](https://mise.jdx.dev) tasks wrap the common commands.
+Dotfiles for macOS, NixOS and Arch Linux, themed with Catppuccin Mocha by default and switchable with `mise run theme`. Packages and the dotfile symlinks are managed by a Nix flake (nix-darwin + Home Manager on macOS, standalone Home Manager on Arch), and [mise](https://mise.jdx.dev) tasks wrap the common commands.
 
 ## Layout
 
@@ -9,7 +9,7 @@ home/config/      every app config, linked to ~/.config/<app>: nvim, ghostty, st
 home/platform/    per-OS files linked file by file: darwin/ and linux/ (ghostty and zsh platform files, Arch ~/.local)
 home/local/       scripts linked into ~/.local/bin
 home/zshrc, home/ideavimrc   linked to ~/.zshrc and ~/.ideavimrc
-nix/              flake modules (nix/modules) and the macOS host (nix/hosts/mac)
+nix/              flake modules (nix/modules: common, darwin, linux) and the hosts (nix/hosts/mac, nix/hosts/nixos)
 packages/         package lists (not linked): arch/pacman.txt, arch/aur.txt
 system/           system files (not linked): sddm login theme config, reflector, zram
 scripts/          helper scripts used by the mise tasks
@@ -80,6 +80,22 @@ macOS is the source of truth: when both systems configure the same tool, the mac
    mise run arch:system
    ```
 
+## NixOS
+
+`nixosConfigurations.nixos` (`nix/hosts/nixos`) is the whole desktop: system config in `configuration.nix`, the same home-manager modules as the other hosts (`common.nix` + `linux.nix`), dotfiles linked by `dotfiles.nix`. `mise run nix:build` builds it, `mise run nix:switch` applies it.
+
+**Moving an Arch machine to NixOS without touching `/home`** (when `/home` is its own partition):
+
+1. Back up `/home`, push this repo, and note the `/home` partition UUID (`lsblk -f`). Use UUIDs, `nvmeXnY` names can swap between boots.
+2. Boot the NixOS ISO, format only the root and boot partitions, mount root at `/mnt`, boot at `/mnt/boot` and the existing `/home` at `/mnt/home`. Never format the home partition.
+3. `nixos-generate-config --root /mnt`, copy its `/` and `/boot` entries into `nix/hosts/nixos/hardware-configuration.nix` (the `/home` entry is already there by UUID).
+4. `nixos-install --flake /mnt/home/niz/dotfiles#nixos` (the repo is already in `/home`), then `nixos-enter --root /mnt -c 'passwd niz'` and reboot.
+5. The user keeps uid/gid 1000 so existing files stay yours; home-manager moves conflicting dotfiles to `*.hm-bak`.
+
+**Adding a machine**: copy `nix/hosts/nixos` to `nix/hosts/<name>`, adjust `hardware-configuration.nix`, and add a `nixosConfigurations.<name>` entry in `flake.nix` (copy `nixos`). `HOST=<name> mise run nix:switch` applies it. Packages every machine shares go in `nix/modules/common.nix`, Linux desktop packages in `linux.nix`, machine specifics in the host's `configuration.nix`.
+
+Arch-only leftovers: `packages/arch`, `system/` (reflector, zram) and the `arch:*` tasks are not used on NixOS (zram, trim, snapshots and the udev rule are in `configuration.nix`). The SilentSDDM theme (`arch:sddm`) is not ported, NixOS uses the default SDDM theme.
+
 ## Hyprland desktop
 
 The Arch setup runs Hyprland with a Lua config (`home/config/hypr/hyprland.lua`, binds in `bindings.lua`) and a [Quickshell](https://quickshell.org) shell in `home/config/quickshell`:
@@ -105,7 +121,8 @@ Run `mise tasks` to list all available tasks.
 | `mise run submodules` | Fetch git submodules (recursive) |
 | `mise run theme:apply` | Fetch submodules, then apply the current theme |
 | `mise run install` | Install packages for the current OS (on macOS: `nix:switch`) |
-| `mise run nix:switch` | Apply the nix-darwin config (packages, casks, macOS defaults) |
+| `mise run nix:switch` | Apply the Nix config (nix-darwin on macOS, nixos-rebuild on NixOS) |
+| `mise run nix:build` | Build the NixOS config without activating it |
 | `mise run arch:install` | Install pacman and AUR packages |
 | `mise run arch:sddm` | Apply the Catppuccin config to the SilentSDDM login theme |
 
