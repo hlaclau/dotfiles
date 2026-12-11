@@ -1,5 +1,5 @@
-# Linux-only home-manager config (Arch now, NixOS later).
-# Hyprland/quickshell stay on pacman for now; move them here when you go NixOS.
+# Linux-only home-manager config shared by NixOS and Arch (standalone home-manager).
+# Arch keeps its GUI/desktop packages on pacman; NixOS adds ./linux-desktop.nix.
 { ... }:
 {
 }
