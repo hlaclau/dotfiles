@@ -1,0 +1,94 @@
+# NixOS system config for the desktop (replaces Arch).
+{ pkgs, user, ... }:
+{
+  imports = [ ./hardware-configuration.nix ];
+
+  system.stateVersion = "25.05";
+  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nixpkgs.config.allowUnfree = true;
+
+  networking.hostName = "nixos";
+  networking.networkmanager.enable = true;
+  time.timeZone = "Europe/Paris"; # TODO: set yours
+  i18n.defaultLocale = "en_US.UTF-8";
+
+  boot.loader.systemd-boot.enable = true;
+  boot.loader.efi.canTouchEfiVariables = true;
+  zramSwap.enable = true;
+
+  # The user must match Arch exactly so existing /home files stay owned by you.
+  users.groups.${user}.gid = 1000;
+  users.users.${user} = {
+    isNormalUser = true;
+    uid = 1000;
+    group = user;
+    extraGroups = [ "wheel" "networkmanager" "docker" "video" "input" ];
+    shell = pkgs.zsh;
+  };
+  programs.zsh.enable = true;
+
+  # NVIDIA RTX 4070 Ti
+  services.xserver.videoDrivers = [ "nvidia" ];
+  hardware.graphics.enable = true;
+  hardware.nvidia = {
+    open = true;
+    modesetting.enable = true;
+  };
+
+  programs.hyprland = {
+    enable = true;
+    withUWSM = true;
+  };
+  security.polkit.enable = true;
+  programs.dconf.enable = true;
+  services.gvfs.enable = true; # thunar: trash, mounts
+  programs.thunar.enable = true;
+  programs.firefox.enable = true;
+  services.flatpak.enable = true;
+  hardware.cpu.intel.updateMicrocode = true;
+  hardware.graphics.extraPackages = [ pkgs.intel-media-driver ];
+  xdg.portal = {
+    enable = true;
+    extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
+  };
+  fonts.packages = with pkgs; [
+    noto-fonts
+    noto-fonts-cjk-sans
+    noto-fonts-color-emoji
+    dejavu_fonts
+    liberation_ttf
+    corefonts
+    nerd-fonts.jetbrains-mono
+  ];
+  # TODO: SF Mono (AUR nerd-fonts-sf-mono) is not in nixpkgs: add it from a local font file if you want it.
+
+  # The dotfiles reference Arch paths (/usr/share/unicode/emoji, ...): provide them.
+  systemd.tmpfiles.rules = [
+    "d /usr/share 0755 root root -"
+    "L+ /usr/share/unicode - - - - ${pkgs.unicode-emoji}/share/unicode"
+  ];
+  # btrfs snapshots of /home (replaces snapper on /): remove if you don't want them.
+  services.snapper.configs.home = {
+    SUBVOLUME = "/home";
+    TIMELINE_CREATE = true;
+    TIMELINE_CLEANUP = true;
+  };
+  services.displayManager.sddm = {
+    enable = true;
+    wayland.enable = true;
+  };
+
+  services.pipewire = {
+    enable = true;
+    alsa.enable = true;
+    pulse.enable = true;
+  };
+  hardware.bluetooth.enable = true;
+  services.printing.enable = true;
+  virtualisation.docker.enable = true;
+  services.fstrim.enable = true;
+  services.udev.extraRules = builtins.readFile ../../../system/udev/71-razer-hidraw.rules;
+
+  # nix-ld lets foreign binaries (venvs, ~/.local/bin leftovers from Arch) run.
+  programs.nix-ld.enable = true;
+}
