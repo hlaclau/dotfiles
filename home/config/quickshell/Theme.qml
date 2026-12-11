@@ -2,22 +2,12 @@ pragma Singleton
 
 import QtQuick
 import Quickshell
-import Quickshell.Io
 
-// The palette of the current theme (scripts/theme.sh writes ~/.config/theme/palette.json and the
-// shell follows changes live). The defaults are Catppuccin Mocha: https://catppuccin.com/palette
+// Catppuccin Mocha: https://catppuccin.com/palette
 Singleton {
     id: root
 
-    FileView {
-        path: Quickshell.env("HOME") + "/.config/theme/palette.json"
-        watchChanges: true
-        printErrors: false
-        onFileChanged: reload()
-        adapter: pal
-    }
-
-    JsonAdapter {
+    QtObject {
         id: pal
         property string rosewater: "#f5e0dc"
         property string flamingo: "#f2cdcd"
