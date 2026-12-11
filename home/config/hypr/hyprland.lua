@@ -2,12 +2,8 @@
 -- Wiki: https://wiki.hypr.land/Configuring/Start/
 -- API stubs for the LSP: /usr/share/hypr/stubs/hl.meta.lua
 
--- Colors of the current theme (scripts/theme.sh), Catppuccin Mocha when it has not generated them
+-- Catppuccin Mocha
 local colors = { border_active = "rgba(b4befeee)", border_inactive = "rgba(45475aaa)", shadow = "rgba(11111bee)" }
-local ok, generated = pcall(dofile, os.getenv("HOME") .. "/.config/theme/hypr.lua")
-if ok and type(generated) == "table" then
-    colors = generated
-end
 
 ------------------
 ---- MONITORS ----
