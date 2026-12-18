@@ -1,5 +1,5 @@
 # NixOS system config for the desktop (replaces Arch).
-{ pkgs, user, ... }:
+{ lib, pkgs, user, ... }:
 {
   imports = [ ./hardware-configuration.nix ];
 
@@ -12,8 +12,16 @@
   time.timeZone = "Europe/Paris"; # TODO: set yours
   i18n.defaultLocale = "en_US.UTF-8";
 
-  boot.loader.systemd-boot.enable = true;
+  # Secure Boot: lanzaboote replaces the systemd-boot installer and signs UKIs on every
+  # rebuild. Keys live in /var/lib/sbctl (create them with `sudo sbctl create-keys`
+  # BEFORE switching to this config; see the Secure Boot notes in the Zettelkasten).
+  boot.loader.systemd-boot.enable = lib.mkForce false;
+  boot.lanzaboote = {
+    enable = true;
+    pkiBundle = "/var/lib/sbctl";
+  };
   boot.loader.efi.canTouchEfiVariables = true;
+  environment.systemPackages = [ pkgs.sbctl ];
   zramSwap.enable = true;
 
   # The user must match Arch exactly so existing /home files stay owned by you.

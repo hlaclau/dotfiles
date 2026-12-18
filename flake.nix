@@ -11,9 +11,14 @@
       url = "github:nix-darwin/nix-darwin";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # Secure Boot on NixOS (signed UKIs on systemd-boot), NixOS host only.
+    lanzaboote = {
+      url = "github:nix-community/lanzaboote/v1.2.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = { nixpkgs, home-manager, nix-darwin, ... }:
+  outputs = { nixpkgs, home-manager, nix-darwin, lanzaboote, ... }:
     let
       user = "niz";
     in
@@ -54,6 +59,7 @@
         specialArgs = { inherit user; };
         modules = [
           ./nix/hosts/nixos/configuration.nix
+          lanzaboote.nixosModules.lanzaboote
           home-manager.nixosModules.home-manager
           {
             home-manager.useGlobalPkgs = true;
