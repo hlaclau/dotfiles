@@ -27,6 +27,15 @@
   };
   programs.zsh.enable = true;
 
+  # Link the zsh plugins into /etc/profiles/per-user/<user>/share (sourced by ~/.zshrc)
+  environment.pathsToLink = [ "/share/zsh-autosuggestions" "/share/zsh-syntax-highlighting" ];
+
+  # gpg-agent with a graphical pinentry, so signed commits can prompt for the passphrase
+  programs.gnupg.agent = {
+    enable = true;
+    pinentryPackage = pkgs.pinentry-qt;
+  };
+
   # NVIDIA RTX 4070 Ti
   services.xserver.videoDrivers = [ "nvidia" ];
   hardware.graphics.enable = true;
