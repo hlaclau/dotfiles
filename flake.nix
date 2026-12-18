@@ -1,5 +1,5 @@
 {
-  description = "niz's dotfiles: macOS (nix-darwin) now, Arch (standalone home-manager) and NixOS later";
+  description = "niz's dotfiles: macOS (nix-darwin), NixOS, and Arch (standalone home-manager)";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
@@ -40,7 +40,7 @@
 
       # Arch (or any non-NixOS Linux): home-manager switch --flake .#arch
       homeConfigurations.arch = home-manager.lib.homeManagerConfiguration {
-        pkgs = nixpkgs.legacyPackages.x86_64-linux;
+        pkgs = import nixpkgs { system = "x86_64-linux"; config.allowUnfree = true; };
         extraSpecialArgs = { inherit user; };
         modules = [
           ./nix/modules/common.nix
@@ -48,6 +48,25 @@
         ];
       };
 
-      # NixOS later: add nixosConfigurations.<host> importing the same ./nix/modules.
+      # NixOS: sudo nixos-rebuild switch --flake .#nixos
+      nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
+        specialArgs = { inherit user; };
+        modules = [
+          ./nix/hosts/nixos/configuration.nix
+          home-manager.nixosModules.home-manager
+          {
+            home-manager.useGlobalPkgs = true;
+            home-manager.useUserPackages = true;
+            home-manager.backupFileExtension = "hm-bak";
+            home-manager.extraSpecialArgs = { inherit user; };
+            home-manager.users.${user}.imports = [
+              ./nix/modules/common.nix
+              ./nix/modules/linux.nix
+              ./nix/modules/linux-desktop.nix
+            ];
+          }
+        ];
+      };
     };
 }
