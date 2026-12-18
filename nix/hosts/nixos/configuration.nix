@@ -58,6 +58,9 @@
   };
   security.polkit.enable = true;
   programs.dconf.enable = true;
+  # Secret service (pass-cli, browsers, ...): unlocked with your password at the SDDM login
+  services.gnome.gnome-keyring.enable = true;
+  security.pam.services.sddm.enableGnomeKeyring = true;
   services.gvfs.enable = true; # thunar: trash, mounts
   programs.thunar.enable = true;
   programs.firefox.enable = true;
