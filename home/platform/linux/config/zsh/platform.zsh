@@ -15,6 +15,9 @@ fi
 
 export EDITOR="nvim"
 
+# pass-cli: store its key in the secret service (gnome-keyring), not the kernel keyring
+export PROTON_PASS_LINUX_KEYRING=dbus
+
 # bun
 export BUN_INSTALL="$HOME/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
