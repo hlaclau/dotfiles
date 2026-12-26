@@ -1,6 +1,10 @@
 # Interactive shells only (non-interactive bash never reads this, but sourced scripts might)
 [[ $- == *i* ]] || return
 
+# ble.sh adds autosuggestions, syntax highlighting and a completion menu; it must load first and attach last
+BLE_SH="/etc/profiles/per-user/$USER/share/blesh/ble.sh"
+[[ -r $BLE_SH ]] && source "$BLE_SH" --noattach
+
 # =============================================================================
 #                               PATH CONFIGURATIONS
 # =============================================================================
@@ -140,3 +144,6 @@ export PATH="$HOME/.dotnet/tools:$PATH"
 export PATH="$HOME/.local/bin:$PATH"
 
 [ -d "$HOME/.spicetify" ] && export PATH=$PATH:$HOME/.spicetify
+
+# Start ble.sh after every other hook (atuin, fzf, starship) is in place
+[[ ${BLE_VERSION-} ]] && ble-attach

@@ -33,7 +33,7 @@
     extraGroups = [ "wheel" "networkmanager" "docker" "video" "input" ];
   };
   # Completions of the packages in the per-user profile
-  environment.pathsToLink = [ "/share/bash-completion" ];
+  environment.pathsToLink = [ "/share/bash-completion" "/share/blesh" ];
 
   # gpg-agent with a graphical pinentry, so signed commits can prompt for the passphrase
   programs.gnupg.agent = {

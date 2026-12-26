@@ -8,6 +8,7 @@
     git
     jq
     wget
+    blesh
     tmux
     vim
     clang
