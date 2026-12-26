@@ -23,7 +23,15 @@
     configurationLimit = 3;
   };
   boot.loader.efi.canTouchEfiVariables = true;
-  environment.systemPackages = [ pkgs.sbctl ];
+  environment.systemPackages = [
+    pkgs.sbctl
+    (pkgs.catppuccin-sddm.override {
+      flavor = "mocha";
+      accent = "mauve";
+      font = "JetBrainsMono Nerd Font";
+      fontSize = "11";
+    })
+  ];
   zramSwap.enable = true;
 
   # The user must match Arch exactly so existing /home files stay owned by you.
@@ -95,6 +103,9 @@
   services.displayManager.sddm = {
     enable = true;
     wayland.enable = true;
+    package = pkgs.kdePackages.sddm;
+    theme = "catppuccin-mocha-mauve";
+    extraPackages = [ pkgs.kdePackages.qtsvg ];
   };
 
   services.pipewire = {
