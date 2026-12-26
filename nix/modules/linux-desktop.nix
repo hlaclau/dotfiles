@@ -22,6 +22,7 @@
     ghostty
     firefox
     (callPackage ../pkgs/helium.nix { })
+    (callPackage ../pkgs/t3code.nix { })
     discord
     qbittorrent
     thunar
