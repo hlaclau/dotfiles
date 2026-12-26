@@ -49,3 +49,12 @@ run = "./scripts/arch-system.sh"
 [tasks."nix:build"]
 description = "Build the NixOS config without activating it (checks it before an install)"
 run = "nix build --no-link .#nixosConfigurations.${HOST:-nixos}.config.system.build.toplevel"
+
+[tasks."nix:update"]
+description = "Update flake inputs (flake.lock)"
+run = "nix flake update"
+
+[tasks.update]
+description = "Update flake inputs, then apply the config for the current OS"
+depends = ["nix:update"]
+run = "mise run install"
