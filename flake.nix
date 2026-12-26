@@ -1,5 +1,5 @@
 {
-  description = "niz's dotfiles: macOS (nix-darwin), NixOS, and Arch (standalone home-manager)";
+  description = "niz's dotfiles: macOS (nix-darwin) and NixOS";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
@@ -43,15 +43,6 @@
         ];
       };
 
-      # Arch (or any non-NixOS Linux): home-manager switch --flake .#arch
-      homeConfigurations.arch = home-manager.lib.homeManagerConfiguration {
-        pkgs = import nixpkgs { system = "x86_64-linux"; config.allowUnfree = true; };
-        extraSpecialArgs = { inherit user; };
-        modules = [
-          ./nix/modules/common.nix
-          ./nix/modules/linux.nix
-        ];
-      };
 
       # NixOS: sudo nixos-rebuild switch --flake .#nixos
       nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {

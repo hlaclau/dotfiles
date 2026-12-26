@@ -12,7 +12,7 @@ export PATH="$HOME/.cargo/bin:$PATH"
 export PATH=$PATH:$HOME/.local/opt/go/bin
 export PATH=$PATH:$HOME/go/bin
 
-# Platform-specific setup (PNPM_HOME, plugin paths, aliases, ...) from the mac/ or arch/ package
+# Platform-specific setup (PNPM_HOME, plugin paths, aliases, ...) from home/platform/darwin or home/platform/linux
 [ -f "$HOME/.config/zsh/platform.zsh" ] && source "$HOME/.config/zsh/platform.zsh"
 
 # The image logo needs the kitty graphics protocol (ghostty, Rex); other terminals get the built-in logo
@@ -22,7 +22,7 @@ fastfetch() {
   elif [[ $OSTYPE == darwin* ]]; then
     command fastfetch --logo macos "$@"
   else
-    command fastfetch --logo arch "$@"
+    command fastfetch --logo nixos "$@"
   fi
 }
 

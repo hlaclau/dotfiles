@@ -1,4 +1,4 @@
-# Arch-specific shell setup, sourced by ~/.zshrc
+# Linux (NixOS) shell setup, sourced by ~/.zshrc
 
 # Configure pnpm
 export PNPM_HOME="$HOME/.local/share/pnpm"
@@ -23,7 +23,7 @@ export BUN_INSTALL="$HOME/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
 [ -s "$BUN_INSTALL/_bun" ] && fpath=($BUN_INSTALL $fpath)
 
-# Initialize thefuck (Arch) or pay-respects (NixOS)
+# Initialize thefuck or pay-respects
 if command -v thefuck &> /dev/null; then
   eval "$(thefuck --alias)" && alias f="fuck"
 elif command -v pay-respects &> /dev/null; then

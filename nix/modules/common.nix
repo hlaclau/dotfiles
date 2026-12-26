@@ -1,4 +1,4 @@
-# Shared between macOS, Arch and (later) NixOS.
+# Shared between macOS and NixOS.
 # Packages here; the dotfile symlinks live in ./dotfiles.nix.
 { pkgs, lib, user, ... }:
 {

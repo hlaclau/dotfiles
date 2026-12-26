@@ -1,5 +1,0 @@
-nerd-fonts-sf-mono
-spicetify-cli
-ttf-ms-fonts
-yay-bin
-yay-bin-debug

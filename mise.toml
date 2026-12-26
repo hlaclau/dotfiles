@@ -3,12 +3,12 @@ description = "Fetch git submodules (wallpapers)"
 run = "git submodule update --init --recursive"
 
 [tasks.install]
-description = "Install packages for the current OS (nix-darwin on mac, nixos-rebuild on NixOS, pacman/AUR on arch)"
+description = "Install packages for the current OS (nix-darwin on mac, nixos-rebuild on NixOS)"
 run = '''
 case "$(uname -s)" in
   Darwin) mise run nix:switch ;;
   Linux)
-    if [ -e /etc/NIXOS ]; then mise run nix:switch; else mise run arch:install; fi
+    [ -e /etc/NIXOS ] && mise run nix:switch
     ;;
 esac
 '''
@@ -22,7 +22,7 @@ case "$(uname -s)" in
     if [ -e /etc/NIXOS ]; then
       sudo nixos-rebuild switch --flake ".#${HOST:-nixos}"
     else
-      echo "nix:switch on non-NixOS Linux: use 'home-manager switch --flake .#arch' (untested)" >&2
+      echo "nix:switch needs NixOS on Linux" >&2
       exit 1
     fi
     ;;
@@ -32,19 +32,6 @@ case "$(uname -s)" in
     ;;
 esac
 '''
-
-[tasks."arch:install"]
-description = "Install pacman and AUR packages from packages/arch"
-run = "./scripts/arch-packages.sh"
-
-[tasks."arch:sddm"]
-description = "Apply the current theme to the SilentSDDM login screen (sudo)"
-depends = ["submodules"]
-run = "./scripts/arch-sddm.sh"
-
-[tasks."arch:system"]
-description = "Apply mirror refresh, zram, trim and snapper snapshots (sudo)"
-run = "./scripts/arch-system.sh"
 
 [tasks."nix:build"]
 description = "Build the NixOS config without activating it (checks it before an install)"

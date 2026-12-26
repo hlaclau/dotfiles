@@ -1,8 +1,6 @@
-# Linux desktop (Hyprland) packages for home-manager, NixOS only: on Arch these come from
-# pacman, because GUI apps built by Nix lack the host GL/NVIDIA drivers. System-level pieces (Hyprland itself, SDDM,
+# Linux desktop (Hyprland) packages for home-manager, NixOS only. System-level pieces (Hyprland itself, SDDM,
 # NVIDIA, fonts, portals, bluetooth...) live in nix/hosts/nixos/configuration.nix.
-#
-# Arch package -> here: see packages/arch/pacman.txt. Packages shared with macOS are in common.nix.
+# Packages shared with macOS are in common.nix.
 { pkgs, ... }:
 {
   home.packages = with pkgs; [
