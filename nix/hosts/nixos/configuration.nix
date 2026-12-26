@@ -19,6 +19,8 @@
   boot.lanzaboote = {
     enable = true;
     pkiBundle = "/var/lib/sbctl";
+    # Boot menu entries to keep (older generations stay rollbackable until garbage collected)
+    configurationLimit = 3;
   };
   boot.loader.efi.canTouchEfiVariables = true;
   environment.systemPackages = [ pkgs.sbctl ];
