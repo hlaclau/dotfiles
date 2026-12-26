@@ -25,7 +25,6 @@ PanelWindow {
     screen: modelData
 
     signal islandTab(int index)
-    signal toggleLauncher
     signal toggleOverview
 
     readonly property var monitor: Hyprland.monitorFor(modelData)
@@ -206,7 +205,7 @@ PanelWindow {
             BarItem {
                 id: launcherItem
                 padding: 9
-                onClicked: button => button === Qt.RightButton ? bar.toggleOverview() : bar.toggleLauncher()
+                onClicked: button => button === Qt.RightButton ? bar.toggleOverview() : Quickshell.execDetached(["vicinae", "toggle"])
 
                 Glyph {
                     text: Icons.arch

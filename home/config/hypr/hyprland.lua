@@ -49,7 +49,7 @@ hl.on("hyprland.start", function()
     -- It, and the apps it launches through uwsm, need the variables set by
     -- hl.env above, which systemd doesn't see.
     hl.exec_cmd("systemctl --user import-environment TERMINAL BROWSER HYPRSHOT_DIR XCURSOR_THEME XCURSOR_SIZE HYPRCURSOR_SIZE QT_QPA_PLATFORMTHEME _JAVA_AWT_WM_NONREPARENTING"
-        .. " && systemctl --user reset-failed quickshell.service; systemctl --user start quickshell.service")
+        .. " && systemctl --user reset-failed quickshell.service; systemctl --user start quickshell.service vicinae.service")
     hl.exec_cmd("gsettings set org.gnome.desktop.interface color-scheme prefer-dark")
     -- Clipboard history for the island (text and images)
     hl.exec_cmd("wl-paste --type text --watch cliphist store & wl-paste --type image --watch cliphist store")
@@ -285,6 +285,6 @@ hl.layer_rule({
 
 hl.layer_rule({
     name  = "overlay-blur",
-    match = { namespace = "^(overview|launcher|keybinds|wallpaper)$" },
+    match = { namespace = "^(overview|vicinae|keybinds|wallpaper)$" },
     blur  = true,
 })

@@ -36,9 +36,6 @@ Singleton {
             // Hardware mic the noise filter reads from
             property string noiseMic: ""
 
-            // Launcher: how often each app was opened (desktop entry id -> count)
-            property var launches: ({})
-
             // Apps whose notifications don't pop up (still kept in the history)
             property var mutedApps: []
 

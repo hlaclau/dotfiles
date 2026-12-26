@@ -57,6 +57,21 @@
     unicode-emoji
   ];
 
+  # App launcher and command palette (SUPER + SPACE). Started by hyprland.lua once the session
+  # variables are imported. Settings changed in its GUI stay writable; these ones win.
+  programs.vicinae = {
+    enable = true;
+    mutableSettings = true;
+    systemd = {
+      enable = true;
+      autoStart = false;
+    };
+    settings.theme = {
+      dark.name = "catppuccin-mocha";
+      light.name = "catppuccin-mocha";
+    };
+  };
+
   # Helium is the default browser
   xdg.mimeApps = {
     enable = true;

@@ -4,12 +4,12 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 
-// Emoji list for the launcher's `:` mode, read from the unicode-emoji
+// Emoji list for the control center's Emoji panel, read from the unicode-emoji
 // package the first time it's searched
 Singleton {
     id: root
 
-    // Set by the launcher when emoji mode is first used, so startup skips the file
+    // Set when the Emoji panel is first used, so startup skips the file
     property bool wanted: false
     property bool missing: false
     // [{ char, name, group }]

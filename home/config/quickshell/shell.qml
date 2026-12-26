@@ -6,17 +6,16 @@ import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Io
 
-// Top bar, bottom dock, dynamic island with its control center overlay, workspace overview, app launcher, keybind cheatsheet,
+// Top bar, bottom dock, dynamic island with its control center overlay, workspace overview, keybind cheatsheet,
 // and wallpaper picker, one of each per screen. Control them with `qs ipc call island <fn>`,
 // `qs ipc call wallpaper <toggle|random|set PATH|search QUERY>`,
-// `qs ipc call <overview|launcher|keybinds> toggle`.
+// `qs ipc call <overview|keybinds> toggle`.
 ShellRoot {
     Variants {
         model: Quickshell.screens
 
         Bar {
             onIslandTab: index => islandFor(modelData).open(true, index)
-            onToggleLauncher: launcherOpen = !launcherOpen
             onToggleOverview: overviewOpen = !overviewOpen
         }
     }
@@ -50,25 +49,6 @@ ShellRoot {
         Overview {
             open: overviewOpen
             onCloseRequested: overviewOpen = false
-        }
-    }
-
-    property bool launcherOpen: false
-
-    Variants {
-        model: Quickshell.screens
-
-        Launcher {
-            open: launcherOpen
-            onCloseRequested: launcherOpen = false
-        }
-    }
-
-    IpcHandler {
-        target: "launcher"
-
-        function toggle(): void {
-            launcherOpen = !launcherOpen;
         }
     }
 
