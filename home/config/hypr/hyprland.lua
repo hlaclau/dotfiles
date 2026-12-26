@@ -62,8 +62,8 @@ end)
 ---- ENVIRONMENT VARIABLES ----
 -------------------------------
 
-hl.env("XCURSOR_THEME", "capitaine-cursors")
-hl.env("XCURSOR_SIZE", "24")
+hl.env("XCURSOR_THEME", "Bibata-Modern-Ice")
+hl.env("XCURSOR_SIZE", "26")
 hl.env("HYPRCURSOR_SIZE", "26")
 hl.env("MOZ_ENABLE_WAYLAND", "1")
 hl.env("MOZ_DISABLE_RDD_SANDBOX", "1")

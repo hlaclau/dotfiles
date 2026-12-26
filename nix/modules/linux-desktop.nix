@@ -52,7 +52,7 @@
     kdePackages.qtstyleplugin-kvantum
     kdePackages.polkit-kde-agent-1
     papirus-icon-theme
-    capitaine-cursors
+    bibata-cursors
     rnnoise-plugin # noise-suppression-for-voice
     unicode-emoji
   ];
