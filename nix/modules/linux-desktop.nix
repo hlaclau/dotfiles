@@ -22,6 +22,7 @@
     # terminal / apps
     ghostty
     firefox
+    (callPackage ../pkgs/helium.nix { })
     discord
     qbittorrent
     thunar
@@ -56,4 +57,17 @@
     rnnoise-plugin # noise-suppression-for-voice
     unicode-emoji
   ];
+
+  # Helium is the default browser
+  xdg.mimeApps = {
+    enable = true;
+    defaultApplications = let helium = "helium.desktop"; in {
+      "text/html" = helium;
+      "application/xhtml+xml" = helium;
+      "x-scheme-handler/http" = helium;
+      "x-scheme-handler/https" = helium;
+      "x-scheme-handler/about" = helium;
+      "x-scheme-handler/unknown" = helium;
+    };
+  };
 }
