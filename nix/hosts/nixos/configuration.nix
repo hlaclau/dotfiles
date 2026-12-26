@@ -107,7 +107,6 @@
   services.printing.enable = true;
   virtualisation.docker.enable = true;
   services.fstrim.enable = true;
-  services.udev.extraRules = builtins.readFile ../../../system/udev/71-razer-hidraw.rules;
 
   # nix-ld lets foreign binaries (venvs, ~/.local/bin leftovers from Arch) run.
   programs.nix-ld.enable = true;

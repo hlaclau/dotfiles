@@ -10,7 +10,6 @@ home/platform/    per-OS files linked file by file: darwin/ and linux/ (ghostty 
 home/local/       scripts linked into ~/.local/bin
 home/zshrc, home/ideavimrc   linked to ~/.zshrc and ~/.ideavimrc
 nix/              flake modules (nix/modules: common, darwin, linux) and the hosts (nix/hosts/mac, nix/hosts/nixos)
-system/           system files (not linked): udev rule used by the NixOS config
 wallpapers/       wallpapers submodule
 ```
 
