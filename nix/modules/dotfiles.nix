@@ -6,7 +6,7 @@
 #   home/platform/<os>/config/**  -> ~/.config/**           (file by file, per OS)
 #   home/local/**                 -> ~/.local/**            (file by file)
 #   home/platform/<os>/local/**   -> ~/.local/**            (file by file, per OS)
-#   home/zshrc, home/ideavimrc    -> ~/.zshrc, ~/.ideavimrc
+#   home/bashrc, home/bash_profile, home/ideavimrc -> ~/.bashrc, ~/.bash_profile, ~/.ideavimrc
 { config, lib, pkgs, ... }:
 let
   os = if pkgs.stdenv.hostPlatform.isDarwin then "darwin" else "linux";
@@ -56,7 +56,8 @@ in
 
     home.file = lib.mkMerge [
       {
-        ".zshrc".source = link "home/zshrc";
+        ".bashrc".source = link "home/bashrc";
+        ".bash_profile".source = link "home/bash_profile";
         ".ideavimrc".source = link "home/ideavimrc";
       }
       (lib.listToAttrs (map (f:

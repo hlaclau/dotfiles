@@ -31,12 +31,9 @@
     uid = 1000;
     group = user;
     extraGroups = [ "wheel" "networkmanager" "docker" "video" "input" ];
-    shell = pkgs.zsh;
   };
-  programs.zsh.enable = true;
-
-  # Link the zsh plugins into /etc/profiles/per-user/<user>/share (sourced by ~/.zshrc)
-  environment.pathsToLink = [ "/share/zsh-autosuggestions" "/share/zsh-syntax-highlighting" ];
+  # Completions of the packages in the per-user profile
+  environment.pathsToLink = [ "/share/bash-completion" ];
 
   # gpg-agent with a graphical pinentry, so signed commits can prompt for the passphrase
   programs.gnupg.agent = {

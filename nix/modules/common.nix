@@ -33,8 +33,7 @@
     tree-sitter
     yazi
     zoxide
-    zsh-autosuggestions
-    zsh-syntax-highlighting
+    bash-completion
 
     # containers (colima replaces Docker Desktop on macOS)
     docker

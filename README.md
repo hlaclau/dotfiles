@@ -6,9 +6,9 @@ Dotfiles for macOS and NixOS, themed with Catppuccin Mocha. Packages and the dot
 
 ```
 home/config/      every app config, linked to ~/.config/<app>: nvim, ghostty, starship, lazygit, fastfetch, btop, bat, mpv, yazi, mise, omniwm (mac), hypr, quickshell, qt6ct, Kvantum, systemd
-home/platform/    per-OS files linked file by file: darwin/ and linux/ (ghostty and zsh platform files, Linux ~/.local)
+home/platform/    per-OS files linked file by file: darwin/ and linux/ (ghostty and bash platform files, Linux ~/.local)
 home/local/       scripts linked into ~/.local/bin
-home/zshrc, home/ideavimrc   linked to ~/.zshrc and ~/.ideavimrc
+home/bashrc, home/bash_profile, home/ideavimrc   linked to ~/.bashrc, ~/.bash_profile and ~/.ideavimrc
 nix/              flake modules (nix/modules: common, darwin, linux) and the hosts (nix/hosts/mac, nix/hosts/nixos)
 wallpapers/       wallpapers submodule
 ```
@@ -17,14 +17,14 @@ The symlinks point at this checkout (`~/dotfiles`, see `dotfiles.path` in `nix/m
 
 When a tool needs per-OS settings, the shared config includes a `platform` file that `home/platform/darwin` and `home/platform/linux` each provide:
 
-- **zsh**: `home/zshrc` sources `~/.config/zsh/platform.zsh` (PNPM path, plugin locations, OS-specific aliases).
+- **bash**: `home/bashrc` sources `~/.config/bash/platform.bash` (PNPM path, completion file, OS-specific aliases).
 - **ghostty**: `home/config/ghostty/config` includes `~/.config/ghostty/platform` (font, window decorations, macOS option-as-alt).
 
 macOS is the source of truth: when both systems configure the same tool, the macOS version goes in `home/config`.
 
 ## Theme
 
-Everything is Catppuccin Mocha, written directly in each tool's config: starship, lazygit, fastfetch, fzf (`home/zshrc`), ghostty, bat, btop, yazi (`flavors/catppuccin-mocha.yazi`), neovim, quickshell (`Theme.qml`), hyprland, hyprlock, Kvantum (`catppuccin-mocha-mauve`) and GTK (Adwaita recolored in `gtk-3.0/gtk.css` and `gtk-4.0/gtk.css`, no GTK theme package needed; icons are Papirus-Dark).
+Everything is Catppuccin Mocha, written directly in each tool's config: starship, lazygit, fastfetch, fzf (`home/bashrc`), ghostty, bat, btop, yazi (`flavors/catppuccin-mocha.yazi`), neovim, quickshell (`Theme.qml`), hyprland, hyprlock, Kvantum (`catppuccin-mocha-mauve`) and GTK (Adwaita recolored in `gtk-3.0/gtk.css` and `gtk-4.0/gtk.css`, no GTK theme package needed; icons are Papirus-Dark).
 
 ## Neovim
 

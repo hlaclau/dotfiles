@@ -1,9 +1,9 @@
+# Interactive shells only (non-interactive bash never reads this, but sourced scripts might)
+[[ $- == *i* ]] || return
+
 # =============================================================================
 #                               PATH CONFIGURATIONS
 # =============================================================================
-
-# Add deno completions to search path
-if [[ ":$FPATH:" != *":$HOME/.zsh/completions:"* ]]; then export FPATH="$HOME/.zsh/completions:$FPATH"; fi
 
 # Access rust/cargo binaries
 export PATH="$HOME/.cargo/bin:$PATH"
@@ -12,12 +12,12 @@ export PATH="$HOME/.cargo/bin:$PATH"
 export PATH=$PATH:$HOME/.local/opt/go/bin
 export PATH=$PATH:$HOME/go/bin
 
-# Platform-specific setup (PNPM_HOME, plugin paths, aliases, ...) from home/platform/darwin or home/platform/linux
-[ -f "$HOME/.config/zsh/platform.zsh" ] && source "$HOME/.config/zsh/platform.zsh"
+# Platform-specific setup (PNPM_HOME, completion file, aliases, ...) from home/platform/darwin or home/platform/linux
+[ -f "$HOME/.config/bash/platform.bash" ] && source "$HOME/.config/bash/platform.bash"
 
 # The image logo needs the kitty graphics protocol (ghostty, Rex); other terminals get the built-in logo
 fastfetch() {
-  if [[ $TERM_PROGRAM == (ghostty|rex) ]]; then
+  if [[ $TERM_PROGRAM == ghostty || $TERM_PROGRAM == rex ]]; then
     command fastfetch "$@"
   elif [[ $OSTYPE == darwin* ]]; then
     command fastfetch --logo macos "$@"
@@ -36,64 +36,41 @@ esac
 #                               SHELL BEHAVIOR
 # =============================================================================
 
-# Initialize zsh completion system
-autoload -Uz compinit && compinit
-
-# Add git completion to fpath
-if [[ -d "$ZSH_SITE_FUNCTIONS" ]]; then
-  fpath=($ZSH_SITE_FUNCTIONS $fpath)
+# Completion: NixOS loads bash-completion from its system bashrc; macOS sets BASH_COMPLETION_FILE
+if ! declare -F _comp_initialize &> /dev/null && ! declare -F _init_completion &> /dev/null \
+   && [[ -r ${BASH_COMPLETION_FILE:-} ]]; then
+  source "$BASH_COMPLETION_FILE"
 fi
 
-# Ignore duplicates in history
-setopt HIST_IGNORE_ALL_DUPS
-
-# Setup history
-export HISTFILE=$HOME/.zsh_history
+# Setup history: no duplicates, no commands starting with a space, append instead of overwrite
+export HISTFILE=$HOME/.bash_history
 export HISTSIZE=10000
-export SAVEHIST=10000
-setopt HIST_EXPIRE_DUPS_FIRST
-setopt HIST_IGNORE_DUPS
-setopt HIST_IGNORE_ALL_DUPS
-setopt HIST_IGNORE_SPACE
-setopt HIST_SAVE_NO_DUPS
-setopt HIST_VERIFY
+export HISTFILESIZE=10000
+export HISTCONTROL=ignoreboth:erasedups
+shopt -s histappend
+shopt -s histverify
 
 # Initialize mise
-eval "$(mise activate zsh)"
+eval "$(mise activate bash)"
 
 # Initialize starship prompt
-eval "$(starship init zsh)"
+eval "$(starship init bash)"
 
 # Initialize zoxide (smart cd)
-eval "$(zoxide init zsh)"
+eval "$(zoxide init bash)"
 
 # Load envman if available
 [ -s "$HOME/.config/envman/load.sh" ] && source "$HOME/.config/envman/load.sh"
-
-# =============================================================================
-#                               SHELL APPEARANCE
-# =============================================================================
-
-# Activate syntax highlighting
-source $ZSH_PLUGINS_DIR/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
-
-# Disable path underline
-(( ${+ZSH_HIGHLIGHT_STYLES} )) || typeset -A ZSH_HIGHLIGHT_STYLES
-ZSH_HIGHLIGHT_STYLES[path]=none
-ZSH_HIGHLIGHT_STYLES[path_prefix]=none
-
-# Activate autosuggestions
-source $ZSH_PLUGINS_DIR/zsh-autosuggestions/zsh-autosuggestions.zsh
 
 # =============================================================================
 #                               FZF CONFIGURATION
 # =============================================================================
 
 # Set up fzf key bindings and fuzzy completion
-eval "$(fzf --zsh)"
+eval "$(fzf --bash)"
 
 # Initialize atuin (history search), after fzf so it owns Ctrl-R
-eval "$(atuin init zsh --disable-up-arrow)"
+eval "$(atuin init bash --disable-up-arrow)"
 
 # Configure fzf search commands
 export FZF_DEFAULT_COMMAND="fd --hidden --strip-cwd-prefix --exclude .git "
@@ -152,17 +129,15 @@ fzf-cd() {
 # Utility aliases
 alias cls="clear"
 
-# source zshrc 
-alias reload="source ~/.zshrc"
+# source bashrc
+alias reload="source ~/.bashrc"
 
 # =============================================================================
 #                               FASTFETCH DISPLAY
 # =============================================================================
 
-# Show fastfetch only in interactive shells
-if [[ $- == *i* ]]; then
-  fastfetch
-fi
+# Show fastfetch (this file only runs in interactive shells)
+fastfetch
 
 # =============================================================================
 #                               ADDING TOOLS TO PATH

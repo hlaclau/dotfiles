@@ -1,0 +1,2 @@
+# Login shells (macOS terminals, ssh, tty) read this instead of ~/.bashrc
+[ -f "$HOME/.bashrc" ] && source "$HOME/.bashrc"
