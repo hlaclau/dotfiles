@@ -12,15 +12,13 @@ export PATH="$HOME/.cargo/bin:$PATH"
 export PATH=$PATH:$HOME/.local/opt/go/bin
 export PATH=$PATH:$HOME/go/bin
 
-# Platform-specific setup (PNPM_HOME, completion file, aliases, ...) from home/platform/darwin or home/platform/linux
+# Platform-specific setup (PNPM_HOME, aliases, ...) from home/platform/linux
 [ -f "$HOME/.config/bash/platform.bash" ] && source "$HOME/.config/bash/platform.bash"
 
 # The image logo needs the kitty graphics protocol (ghostty, Rex); other terminals get the built-in logo
 fastfetch() {
   if [[ $TERM_PROGRAM == ghostty || $TERM_PROGRAM == rex ]]; then
     command fastfetch "$@"
-  elif [[ $OSTYPE == darwin* ]]; then
-    command fastfetch --logo macos "$@"
   else
     command fastfetch --logo nixos "$@"
   fi
@@ -35,12 +33,6 @@ esac
 # =============================================================================
 #                               SHELL BEHAVIOR
 # =============================================================================
-
-# Completion: NixOS loads bash-completion from its system bashrc; macOS sets BASH_COMPLETION_FILE
-if ! declare -F _comp_initialize &> /dev/null && ! declare -F _init_completion &> /dev/null \
-   && [[ -r ${BASH_COMPLETION_FILE:-} ]]; then
-  source "$BASH_COMPLETION_FILE"
-fi
 
 # Setup history: no duplicates, no commands starting with a space, append instead of overwrite
 export HISTFILE=$HOME/.bash_history

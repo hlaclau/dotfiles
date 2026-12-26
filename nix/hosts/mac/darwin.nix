@@ -17,11 +17,10 @@
     localHostName = "macbook";
   };
 
-  programs.bash.completion.enable = true;
+  programs.zsh.enable = true;
 
-  # Completions of the packages in the per-user profile (sourced by ~/.bashrc)
-  environment.pathsToLink = [ "/share/bash-completion" ];
-
+  # Link the zsh plugins into /etc/profiles/per-user/<user>/share (sourced by ~/.zshrc)
+  environment.pathsToLink = [ "/share/zsh-autosuggestions" "/share/zsh-syntax-highlighting" ];
   security.pam.services.sudo_local.touchIdAuth = true;
 
   fonts.packages = with pkgs; [

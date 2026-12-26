@@ -1,0 +1,175 @@
+# =============================================================================
+#                               PATH CONFIGURATIONS
+# =============================================================================
+
+# Add deno completions to search path
+if [[ ":$FPATH:" != *":$HOME/.zsh/completions:"* ]]; then export FPATH="$HOME/.zsh/completions:$FPATH"; fi
+
+# Access rust/cargo binaries
+export PATH="$HOME/.cargo/bin:$PATH"
+
+# Add Go binaries to PATH
+export PATH=$PATH:$HOME/.local/opt/go/bin
+export PATH=$PATH:$HOME/go/bin
+
+# Platform-specific setup (PNPM_HOME, plugin paths, aliases, ...) from home/platform/darwin or home/platform/linux
+[ -f "$HOME/.config/zsh/platform.zsh" ] && source "$HOME/.config/zsh/platform.zsh"
+
+# The image logo needs the kitty graphics protocol (ghostty, Rex); other terminals get the built-in logo
+fastfetch() {
+  if [[ $TERM_PROGRAM == (ghostty|rex) ]]; then
+    command fastfetch "$@"
+  elif [[ $OSTYPE == darwin* ]]; then
+    command fastfetch --logo macos "$@"
+  else
+    command fastfetch --logo nixos "$@"
+  fi
+}
+
+# Configure pnpm
+case ":$PATH:" in
+  *":$PNPM_HOME:"*) ;;
+  *) export PATH="$PNPM_HOME:$PATH" ;;
+esac
+
+# =============================================================================
+#                               SHELL BEHAVIOR
+# =============================================================================
+
+# Initialize zsh completion system
+autoload -Uz compinit && compinit
+
+# Add git completion to fpath
+if [[ -d "$ZSH_SITE_FUNCTIONS" ]]; then
+  fpath=($ZSH_SITE_FUNCTIONS $fpath)
+fi
+
+# Ignore duplicates in history
+setopt HIST_IGNORE_ALL_DUPS
+
+# Setup history
+export HISTFILE=$HOME/.zsh_history
+export HISTSIZE=10000
+export SAVEHIST=10000
+setopt HIST_EXPIRE_DUPS_FIRST
+setopt HIST_IGNORE_DUPS
+setopt HIST_IGNORE_ALL_DUPS
+setopt HIST_IGNORE_SPACE
+setopt HIST_SAVE_NO_DUPS
+setopt HIST_VERIFY
+
+# Initialize mise
+eval "$(mise activate zsh)"
+
+# Initialize starship prompt
+eval "$(starship init zsh)"
+
+# Initialize zoxide (smart cd)
+eval "$(zoxide init zsh)"
+
+# Load envman if available
+[ -s "$HOME/.config/envman/load.sh" ] && source "$HOME/.config/envman/load.sh"
+
+# =============================================================================
+#                               SHELL APPEARANCE
+# =============================================================================
+
+# Activate syntax highlighting
+source $ZSH_PLUGINS_DIR/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+
+# Disable path underline
+(( ${+ZSH_HIGHLIGHT_STYLES} )) || typeset -A ZSH_HIGHLIGHT_STYLES
+ZSH_HIGHLIGHT_STYLES[path]=none
+ZSH_HIGHLIGHT_STYLES[path_prefix]=none
+
+# Activate autosuggestions
+source $ZSH_PLUGINS_DIR/zsh-autosuggestions/zsh-autosuggestions.zsh
+
+# =============================================================================
+#                               FZF CONFIGURATION
+# =============================================================================
+
+# Set up fzf key bindings and fuzzy completion
+eval "$(fzf --zsh)"
+
+# Initialize atuin (history search), after fzf so it owns Ctrl-R
+eval "$(atuin init zsh --disable-up-arrow)"
+
+# Configure fzf search commands
+export FZF_DEFAULT_COMMAND="fd --hidden --strip-cwd-prefix --exclude .git "
+export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
+export FZF_ALT_C_COMMAND="fd --type=d --hidden --strip-cwd-prefix --exclude .git"
+
+# Configure fzf colors (Catppuccin Mocha)
+FZF_THEME_COLORS="--color=bg+:#313244,bg:#1e1e2e,spinner:#f5e0dc,hl:#cba6f7 \
+--color=fg:#cdd6f4,header:#cba6f7,info:#cba6f7,pointer:#f5e0dc \
+--color=marker:#f5e0dc,fg+:#cdd6f4,prompt:#cba6f7,hl+:#cba6f7 \
+--color=selected-bg:#45475a \
+--color=border:#313244,label:#cdd6f4"
+export FZF_DEFAULT_OPTS=" \
+--height 50% \
+--layout=default \
+--border \
+$FZF_THEME_COLORS"
+
+# Configure fzf previews
+export FZF_CTRL_T_OPTS="--preview 'bat --color=always -n --line-range :500 {}'"
+export FZF_ALT_C_OPTS="--preview 'eza --long --color=always --icons=always --git {} | head -200'"
+
+# =============================================================================
+#                               ALIASES
+# =============================================================================
+
+# Modern replacements for standard commands
+alias ls="eza --color=always --icons=always -a"
+alias ll="eza --long --color=always --icons=always --git -a"
+
+alias cd="z"
+alias n="nvim"
+alias g="git"
+alias vi="nvim"
+alias vim="nvim"
+
+alias glog='git log --oneline --graph --all'
+
+alias lg="lazygit"
+
+alias pr="~/scripts/pullrequest.sh"
+
+repo() {
+  gh repo view --web
+}
+
+# Function for interactive directory selection with eza
+fzf-cd() {
+  local dir
+  dir=$(eza --tree --level=2 --color=always --icons=always | fzf --ansi --preview 'eza --long --color=always --icons=always {}' | sed 's/.* //')
+  if [ -n "$dir" ] && [ -d "$dir" ]; then
+    cd "$dir"
+  fi
+}
+
+# Utility aliases
+alias cls="clear"
+
+# source zshrc 
+alias reload="source ~/.zshrc"
+
+# =============================================================================
+#                               FASTFETCH DISPLAY
+# =============================================================================
+
+# Show fastfetch only in interactive shells
+if [[ $- == *i* ]]; then
+  fastfetch
+fi
+
+# =============================================================================
+#                               ADDING TOOLS TO PATH
+# =============================================================================
+
+# add dotnet tools to path
+export PATH="$HOME/.dotnet/tools:$PATH"
+export PATH="$HOME/.local/bin:$PATH"
+
+[ -d "$HOME/.spicetify" ] && export PATH=$PATH:$HOME/.spicetify
