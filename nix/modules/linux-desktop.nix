@@ -23,6 +23,7 @@
     firefox
     (callPackage ../pkgs/helium.nix { })
     (callPackage ../pkgs/t3code.nix { })
+    vscode.fhs # FHS env so marketplace extensions with prebuilt binaries run
     discord
     jellyfin-mpv-shim
     qbittorrent

@@ -65,6 +65,8 @@
   };
   security.polkit.enable = true;
   programs.dconf.enable = true;
+  # Electron apps (VS Code, Discord, ...) run on Wayland instead of Xwayland
+  environment.sessionVariables.NIXOS_OZONE_WL = "1";
   # Secret service (pass-cli, browsers, ...): unlocked with your password at the SDDM login
   services.gnome.gnome-keyring.enable = true;
   security.pam.services.sddm.enableGnomeKeyring = true;
