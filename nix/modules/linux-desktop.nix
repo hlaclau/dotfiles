@@ -24,6 +24,7 @@
     (callPackage ../pkgs/helium.nix { })
     (callPackage ../pkgs/t3code.nix { })
     discord
+    jellyfin-mpv-shim
     qbittorrent
     thunar
     pavucontrol
