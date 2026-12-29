@@ -17,4 +17,11 @@
     fsType = "btrfs";
     options = [ "noatime" "compress=zstd:1" "ssd" "discard=async" ];
   };
+
+  # Windows partition ("Uika"), read-only. nofail: boot goes on if it can't be mounted.
+  fileSystems."/mnt/windows" = {
+    device = "/dev/disk/by-uuid/D8BA24CABA24A6CA";
+    fsType = "ntfs3";
+    options = [ "ro" "uid=1000" "gid=1000" "nofail" ];
+  };
 }
