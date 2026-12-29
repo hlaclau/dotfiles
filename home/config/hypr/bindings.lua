@@ -31,7 +31,7 @@ bind(mainMod .. " + X",         hl.dsp.layout("togglesplit"),              "Togg
 
 -- Move focus with mainMod + hjkl
 bind(mainMod .. " + H", hl.dsp.focus({ direction = "left" }),  "Focus left")
-bind(mainMod .. " + L", hl.dsp.focus({ direction = "right" }), "Focus right")
+bind(mainMod .. " + SHIFT + L", hl.dsp.focus({ direction = "right" }), "Focus right")
 bind(mainMod .. " + K", hl.dsp.focus({ direction = "up" }),    "Focus up")
 bind(mainMod .. " + J", hl.dsp.focus({ direction = "down" }),  "Focus down")
 
@@ -96,7 +96,7 @@ end
 bind(mainMod .. " + SHIFT + O", hl.dsp.exec_cmd(ocr([[printf %s "$text" | wl-copy && notify-send -a OCR "Text copied" "$(printf %s "$text" | head -c 200)"]])), "OCR region to clipboard")
 
 -- Lock screen
-bind(mainMod .. " + SHIFT + L", hl.dsp.exec_cmd("loginctl lock-session"), "Lock screen")
+bind(mainMod .. " + L", hl.dsp.exec_cmd("loginctl lock-session"), "Lock screen")
 
 -- Multimedia keys for volume and LCD brightness
 bind("XF86AudioRaiseVolume",  hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), "Volume up",       { locked = true, repeating = true })
