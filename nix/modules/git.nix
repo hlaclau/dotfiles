@@ -1,7 +1,6 @@
 # Git config shared by both hosts, written to ~/.config/git/config.
 # A leftover ~/.gitconfig takes precedence over it: remove that file.
-{ ... }:
-{
+_: {
   programs.git = {
     enable = true;
     signing = {

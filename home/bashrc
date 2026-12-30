@@ -16,8 +16,8 @@ export PATH=$PATH:$HOME/go/bin
 
 # Configure pnpm
 case ":$PATH:" in
-  *":$PNPM_HOME:"*) ;;
-  *) export PATH="$PNPM_HOME:$PATH" ;;
+*":$PNPM_HOME:"*) ;;
+*) export PATH="$PNPM_HOME:$PATH" ;;
 esac
 
 # =============================================================================
@@ -106,7 +106,7 @@ fzf-cd() {
   local dir
   dir=$(eza --tree --level=2 --color=always --icons=always | fzf --ansi --preview 'eza --long --color=always --icons=always {}' | sed 's/.* //')
   if [ -n "$dir" ] && [ -d "$dir" ]; then
-    cd "$dir"
+    cd "$dir" || return
   fi
 }
 
@@ -130,4 +130,3 @@ alias reload="source ~/.bashrc"
 # add dotnet tools to path
 export PATH="$HOME/.dotnet/tools:$PATH"
 export PATH="$HOME/.local/bin:$PATH"
-

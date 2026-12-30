@@ -18,7 +18,7 @@ dir="$HOME/Videos/Recordings"
 mkdir -p "$dir"
 file="$dir/$(date +%Y-%m-%d_%H-%M-%S).mp4"
 
-date +%s > "$state"
+date +%s >"$state"
 trap 'rm -f "$state"' EXIT
-wf-recorder -g "$region" --audio="$(pactl get-default-sink).monitor" -f "$file" > /dev/null 2>&1
+wf-recorder -g "$region" --audio="$(pactl get-default-sink).monitor" -f "$file" >/dev/null 2>&1
 notify-send -a Recorder -i video-x-generic "Recording saved" "$file"

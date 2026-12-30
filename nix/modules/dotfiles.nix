@@ -9,26 +9,46 @@
 #   home/zshrc (macOS)            -> ~/.zshrc
 #   home/bashrc, home/bash_profile (Linux) -> ~/.bashrc, ~/.bash_profile
 #   home/ideavimrc                -> ~/.ideavimrc
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   os = if pkgs.stdenv.hostPlatform.isDarwin then "darwin" else "linux";
 
   # Apps in home/config that only exist on one OS.
   osOnly = {
     darwin = [ "omniwm" ];
-    linux = [ "hypr" "Kvantum" "qt6ct" "quickshell" "systemd" "gtk-3.0" "gtk-4.0" "xsettingsd" ];
+    linux = [
+      "hypr"
+      "Kvantum"
+      "qt6ct"
+      "quickshell"
+      "systemd"
+      "gtk-3.0"
+      "gtk-4.0"
+      "xsettingsd"
+    ];
   };
   # Apps whose directory is shared with other files (a platform overlay or other tools'
   # own files, e.g. gtk-3.0 bookmarks), so they are linked file by file instead of as a whole directory.
-  perFile = [ "ghostty" "systemd" "gtk-3.0" ];
+  perFile = [
+    "ghostty"
+    "systemd"
+    "gtk-3.0"
+  ];
 
   repo = config.dotfiles.path;
   link = rel: config.lib.file.mkOutOfStoreSymlink "${repo}/${rel}";
 
   # Regular files under a directory of the flake source, relative to it.
-  filesUnder = dir:
-    lib.optionals (builtins.pathExists dir)
-      (map (p: lib.removePrefix "${toString dir}/" (toString p)) (lib.filesystem.listFilesRecursive dir));
+  filesUnder =
+    dir:
+    lib.optionals (builtins.pathExists dir) (
+      map (p: lib.removePrefix "${toString dir}/" (toString p)) (lib.filesystem.listFilesRecursive dir)
+    );
 
   configDir = ../../home/config;
   skipped = lib.concatLists (lib.attrValues (lib.filterAttrs (n: _: n != os) osOnly));
@@ -47,13 +67,22 @@ in
 
   config = {
     xdg.configFile = lib.mkMerge [
-      (lib.genAttrs dirApps (n: { source = link "home/config/${n}"; }))
-      (lib.listToAttrs (lib.concatMap (n:
-        map (f: lib.nameValuePair "${n}/${f}" { source = link "home/config/${n}/${f}"; })
-          (filesUnder (configDir + "/${n}"))) fileApps))
-      (lib.listToAttrs (map (f:
-        lib.nameValuePair f { source = link "home/platform/${os}/config/${f}"; })
-        (filesUnder (platformDir + "/config"))))
+      (lib.genAttrs dirApps (n: {
+        source = link "home/config/${n}";
+      }))
+      (lib.listToAttrs (
+        lib.concatMap (
+          n:
+          map (f: lib.nameValuePair "${n}/${f}" { source = link "home/config/${n}/${f}"; }) (
+            filesUnder (configDir + "/${n}")
+          )
+        ) fileApps
+      ))
+      (lib.listToAttrs (
+        map (f: lib.nameValuePair f { source = link "home/platform/${os}/config/${f}"; }) (
+          filesUnder (platformDir + "/config")
+        )
+      ))
     ];
 
     home.file = lib.mkMerge [
@@ -67,12 +96,16 @@ in
         ".bashrc".source = link "home/bashrc";
         ".bash_profile".source = link "home/bash_profile";
       })
-      (lib.listToAttrs (map (f:
-        lib.nameValuePair ".local/${f}" { source = link "home/local/${f}"; })
-        (filesUnder ../../home/local)))
-      (lib.listToAttrs (map (f:
-        lib.nameValuePair ".local/${f}" { source = link "home/platform/${os}/local/${f}"; })
-        (filesUnder (platformDir + "/local"))))
+      (lib.listToAttrs (
+        map (f: lib.nameValuePair ".local/${f}" { source = link "home/local/${f}"; }) (
+          filesUnder ../../home/local
+        )
+      ))
+      (lib.listToAttrs (
+        map (f: lib.nameValuePair ".local/${f}" { source = link "home/platform/${os}/local/${f}"; }) (
+          filesUnder (platformDir + "/local")
+        )
+      ))
     ];
   };
 }

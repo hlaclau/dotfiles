@@ -20,7 +20,10 @@
   programs.zsh.enable = true;
 
   # Link the zsh plugins into /etc/profiles/per-user/<user>/share (sourced by ~/.zshrc)
-  environment.pathsToLink = [ "/share/zsh-autosuggestions" "/share/zsh-syntax-highlighting" ];
+  environment.pathsToLink = [
+    "/share/zsh-autosuggestions"
+    "/share/zsh-syntax-highlighting"
+  ];
   security.pam.services.sudo_local.touchIdAuth = true;
 
   fonts.packages = with pkgs; [

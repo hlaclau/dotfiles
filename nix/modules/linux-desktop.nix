@@ -6,7 +6,12 @@ let
   # Monthly cleanup of caches and old tool versions; everything here can be downloaded or rebuilt
   clean-caches = pkgs.writeShellApplication {
     name = "clean-caches";
-    runtimeInputs = with pkgs; [ coreutils findutils mise uv ];
+    runtimeInputs = with pkgs; [
+      coreutils
+      findutils
+      mise
+      uv
+    ];
     text = ''
       mise prune --yes || echo "mise prune failed" >&2
       uv cache prune || echo "uv cache prune failed" >&2
@@ -74,7 +79,12 @@ in
     playerctl
     networkmanagerapplet
     nwg-look
-    (tesseract.override { enableLanguages = [ "eng" "fra" ]; })
+    (tesseract.override {
+      enableLanguages = [
+        "eng"
+        "fra"
+      ];
+    })
 
     spotify
     obsidian
@@ -124,13 +134,17 @@ in
   # Helium is the default browser
   xdg.mimeApps = {
     enable = true;
-    defaultApplications = let helium = "helium.desktop"; in {
-      "text/html" = helium;
-      "application/xhtml+xml" = helium;
-      "x-scheme-handler/http" = helium;
-      "x-scheme-handler/https" = helium;
-      "x-scheme-handler/about" = helium;
-      "x-scheme-handler/unknown" = helium;
-    };
+    defaultApplications =
+      let
+        helium = "helium.desktop";
+      in
+      {
+        "text/html" = helium;
+        "application/xhtml+xml" = helium;
+        "x-scheme-handler/http" = helium;
+        "x-scheme-handler/https" = helium;
+        "x-scheme-handler/about" = helium;
+        "x-scheme-handler/unknown" = helium;
+      };
   };
 }

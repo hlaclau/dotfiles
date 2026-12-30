@@ -13,9 +13,9 @@ export BUN_INSTALL="$HOME/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
 
 # Initialize thefuck or pay-respects
-if command -v thefuck &> /dev/null; then
+if command -v thefuck &>/dev/null; then
   eval "$(thefuck --alias)" && alias f="fuck"
-elif command -v pay-respects &> /dev/null; then
+elif command -v pay-respects &>/dev/null; then
   eval "$(pay-respects bash --alias f)"
 fi
 

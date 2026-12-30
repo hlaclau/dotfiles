@@ -41,10 +41,10 @@ payload=$(jq -n --arg name "$name" --arg branch "$branch" --argjson checks "$che
 
 id=$(gh api "repos/$repo/rulesets" --jq ".[] | select(.name==\"$name\") | .id" | head -n1)
 if [ -n "$id" ]; then
-  gh api -X PUT "repos/$repo/rulesets/$id" --input - <<<"$payload" --silent
+  gh api -X PUT "repos/$repo/rulesets/$id" --input - --silent <<<"$payload"
   action=updated
 else
-  gh api -X POST "repos/$repo/rulesets" --input - <<<"$payload" --silent
+  gh api -X POST "repos/$repo/rulesets" --input - --silent <<<"$payload"
   action=created
 fi
 

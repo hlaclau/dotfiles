@@ -1,10 +1,18 @@
 # NixOS system config for the desktop (replaces Arch).
-{ lib, pkgs, user, ... }:
+{
+  lib,
+  pkgs,
+  user,
+  ...
+}:
 {
   imports = [ ./hardware-configuration.nix ];
 
   system.stateVersion = "25.05";
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
   nix.settings.auto-optimise-store = true;
   nixpkgs.config.allowUnfree = true;
 
@@ -51,7 +59,14 @@
     isNormalUser = true;
     uid = 1000;
     group = user;
-    extraGroups = [ "wheel" "networkmanager" "docker" "video" "input" "gamemode" ];
+    extraGroups = [
+      "wheel"
+      "networkmanager"
+      "docker"
+      "video"
+      "input"
+      "gamemode"
+    ];
   };
   # Completions of the packages in the per-user profile
   environment.pathsToLink = [ "/share/bash-completion" ];
@@ -127,7 +142,10 @@
   # Monthly checksum verification of both btrfs filesystems
   services.btrfs.autoScrub = {
     enable = true;
-    fileSystems = [ "/" "/home" ];
+    fileSystems = [
+      "/"
+      "/home"
+    ];
   };
   services.fwupd.enable = true; # firmware updates: fwupdmgr
 
