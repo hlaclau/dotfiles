@@ -1,13 +1,11 @@
-# PLACEHOLDER. Replace "/" and "/boot" by running `nixos-generate-config --root /mnt`
-# in the installer and copying its fileSystems for those two mounts here.
-# /home is the existing btrfs partition (label "home") and must never be formatted.
+# Filesystems of this machine, partitioned by hand.
+# /home is the existing btrfs partition and must never be formatted.
 { lib, ... }:
 {
   boot.initrd.availableKernelModules = [ "nvme" "xhci_pci" "usbhid" "usb_storage" "sd_mod" ];
   boot.kernelModules = [ "kvm-intel" ];
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
 
-  # TODO from nixos-generate-config (new filesystem UUIDs after formatting):
   fileSystems."/" = { device = "/dev/disk/by-label/nixos"; fsType = "btrfs"; };
   fileSystems."/boot" = { device = "/dev/disk/by-label/NIXBOOT"; fsType = "vfat"; options = [ "fmask=0022" "dmask=0022" ]; };
 

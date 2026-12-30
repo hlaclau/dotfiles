@@ -9,7 +9,7 @@ home/config/      every app config, linked to ~/.config/<app>: nvim, ghostty, st
 home/platform/    per-OS files linked file by file: darwin/ and linux/ (ghostty and shell platform files, Linux ~/.local)
 home/local/       scripts linked into ~/.local/bin
 home/zshrc (macOS), home/bashrc + home/bash_profile (Linux), home/ideavimrc   linked to ~/.zshrc, ~/.bashrc, ~/.bash_profile and ~/.ideavimrc
-nix/              flake modules (nix/modules: common, darwin, linux) and the hosts (nix/hosts/mac, nix/hosts/nixos)
+nix/              flake modules (nix/modules: common, git, darwin, linux, linux-desktop) and the hosts (nix/hosts/mac, nix/hosts/nixos)
 wallpapers/       wallpapers submodule
 ```
 
@@ -59,9 +59,9 @@ Everything is Catppuccin Mocha, written directly in each tool's config: starship
 
 ## NixOS
 
-`nixosConfigurations.nixos` (`nix/hosts/nixos`) is the whole desktop: system config in `configuration.nix`, the same home-manager modules as the other hosts (`common.nix` + `linux.nix`), dotfiles linked by `dotfiles.nix`. `mise run nix:build` builds it, `mise run nix:switch` applies it.
+`nixosConfigurations.nixos` (`nix/hosts/nixos`) is the whole desktop: system config in `configuration.nix`, the same home-manager modules as the other hosts (`common.nix`, `linux.nix` and `linux-desktop.nix`), dotfiles linked by `dotfiles.nix`. `mise run nix:build` builds it, `mise run nix:switch` applies it.
 
-**Adding a machine**: copy `nix/hosts/nixos` to `nix/hosts/<name>`, adjust `hardware-configuration.nix`, and add a `nixosConfigurations.<name>` entry in `flake.nix` (copy `nixos`). `HOST=<name> mise run nix:switch` applies it. Packages every machine shares go in `nix/modules/common.nix`, Linux desktop packages in `linux.nix`, machine specifics in the host's `configuration.nix`.
+**Adding a machine**: copy `nix/hosts/nixos` to `nix/hosts/<name>`, adjust `hardware-configuration.nix`, and add a `nixosConfigurations.<name>` entry in `flake.nix` (copy `nixos`). `HOST=<name> mise run nix:switch` applies it. Packages every machine shares go in `nix/modules/common.nix`, Linux desktop packages in `linux-desktop.nix`, machine specifics in the host's `configuration.nix`.
 
 ## Hyprland desktop
 
