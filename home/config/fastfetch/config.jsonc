@@ -1,16 +1,18 @@
-// Homura Akemi palette (sampled from akemi.png)
-//   violet   #9a78dc  38;2;154;120;220   eyes
-//   orchid   #c47ad8  38;2;196;122;216   gem
-//   periwink #8f9be6  38;2;143;155;230   hair sheen
-//   gold     #f4dc6c  38;2;244;220;108   gem trim
-//   cream    #f8e8d8  38;2;248;232;216   skin
-//   mauve    #8a7a8c  38;2;138;122;140   muted outfit grey
+// Built-in logo of the current OS, painted with the Nix logo blues
+//   dark   #5277c3  38;2;82;119;195
+//   light  #7ebae4  38;2;126;186;228
 // green / yellow / red stay as the status colors of the percent bars
 {
     "logo": {
         "type": "auto",
-        "source": "~/.config/fastfetch/akemi.png",
-        "height": 16,
+        "color": {
+            "1": "38;2;82;119;195",
+            "2": "38;2;126;186;228",
+            "3": "38;2;82;119;195",
+            "4": "38;2;126;186;228",
+            "5": "38;2;82;119;195",
+            "6": "38;2;126;186;228"
+        },
         "padding": {
             "top": 1,
             "left": 2,
@@ -20,8 +22,7 @@
     "display": {
         "separator": "  ",
         "color": {
-            "separator": "38;2;138;122;140",
-            "output": "38;2;248;232;216"
+            "separator": "38;2;82;119;195"
         },
         "percent": {
             "color": {
@@ -36,95 +37,95 @@
         {
             "type": "title",
             "key": " ",
-            "keyColor": "38;2;196;122;216",
+            "keyColor": "38;2;126;186;228",
             "color": {
-                "user": "38;2;154;120;220",
-                "at": "38;2;138;122;140",
-                "host": "38;2;196;122;216"
+                "user": "38;2;82;119;195",
+                "at": "38;2;82;119;195",
+                "host": "38;2;126;186;228"
             }
         },
         {
             "type": "custom",
-            "format": "{#38;2;138;122;140}───────────────────────────────"
+            "format": "{#38;2;82;119;195}───────────────────────────────"
         },
         {
             "type": "host",
             "key": "╭─󰇅 ",
-            "keyColor": "38;2;143;155;230"
+            "keyColor": "38;2;126;186;228"
         },
         {
             "type": "cpu",
             "key": "├─ ",
             "format": "{1}",
-            "keyColor": "38;2;143;155;230"
+            "keyColor": "38;2;126;186;228"
         },
         {
             "type": "memory",
             "key": "├─ ",
-            "keyColor": "38;2;143;155;230"
+            "keyColor": "38;2;126;186;228"
         },
         {
             "type": "disk",
             "key": "├─󰋊 ",
             "folders": "/",
             "format": "/ {1} / {2} ({3})",
-            "keyColor": "38;2;143;155;230"
+            "keyColor": "38;2;126;186;228"
         },
         {
             "type": "disk",
             "key": "├─󰋊 ",
             "folders": "/home",
             "format": "/home {1} / {2} ({3})",
-            "keyColor": "38;2;143;155;230"
+            "keyColor": "38;2;126;186;228"
         },
         {
             "type": "display",
             "key": "╰─󰍹 ",
-            "keyColor": "38;2;143;155;230",
+            "keyColor": "38;2;126;186;228",
             "compactType": "original"
         },
         "break",
         {
             "type": "shell",
             "key": "╭─ ",
-            "keyColor": "38;2;166;227;161"
+            "keyColor": "38;2;82;119;195"
         },
         {
             "type": "terminal",
             "key": "├─ ",
-            "keyColor": "38;2;166;227;161"
+            "keyColor": "38;2;82;119;195"
         },
         {
             "type": "packages",
             "key": "├─󰏖 ",
-            "keyColor": "38;2;166;227;161"
+            "keyColor": "38;2;82;119;195"
         },
         {
             "type": "wm",
             "key": "╰─ ",
-            "keyColor": "38;2;166;227;161"
+            "keyColor": "38;2;82;119;195"
         },
         "break",
         {
             "type": "os",
             "key": "╭─ ",
-            "keyColor": "38;2;154;120;220"
+            "keyColor": "38;2;82;119;195"
         },
         {
             "type": "kernel",
             "key": "├─ ",
             "format": "{1} {2}",
-            "keyColor": "38;2;154;120;220"
+            "keyColor": "38;2;82;119;195"
         },
         {
             "type": "uptime",
             "key": "╰─󰅐 ",
-            "keyColor": "38;2;154;120;220"
+            "keyColor": "38;2;82;119;195"
         },
         "break",
         {
             "type": "custom",
-            "format": "{#38;2;243;139;168}● {#38;2;244;220;108}● {#38;2;249;226;175}● {#38;2;166;227;161}● {#38;2;143;155;230}● {#38;2;154;120;220}● {#38;2;196;122;216}●"
+            "format": "{#38;2;243;139;168}● {#38;2;249;226;175}● {#38;2;166;227;161}● {#38;2;126;186;228}● {#38;2;82;119;195}●"
         }
     ]
 }

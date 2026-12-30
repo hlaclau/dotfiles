@@ -14,15 +14,6 @@ export PATH=$PATH:$HOME/go/bin
 # Platform-specific setup (PNPM_HOME, aliases, ...) from home/platform/linux
 [ -f "$HOME/.config/bash/platform.bash" ] && source "$HOME/.config/bash/platform.bash"
 
-# The image logo needs the kitty graphics protocol (ghostty, Rex); other terminals get the built-in logo
-fastfetch() {
-  if [[ $TERM_PROGRAM == ghostty || $TERM_PROGRAM == rex ]]; then
-    command fastfetch "$@"
-  else
-    command fastfetch --logo nixos "$@"
-  fi
-}
-
 # Configure pnpm
 case ":$PATH:" in
   *":$PNPM_HOME:"*) ;;
@@ -98,7 +89,6 @@ alias vim="nvim"
 alias glog='git log --oneline --graph --all'
 
 alias lg="lazygit"
-
 
 repo() {
   gh repo view --web
