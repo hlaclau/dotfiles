@@ -29,7 +29,6 @@
     mpv
     neovim
     ripgrep
-    rtk
     starship
     tree-sitter
     yazi
