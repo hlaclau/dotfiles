@@ -1,6 +1,6 @@
 # my dotfiles
 
-Dotfiles for macOS and NixOS, themed with Catppuccin Mocha. Packages and the dotfile symlinks are managed by a Nix flake (nix-darwin + Home Manager on macOS, NixOS + Home Manager on Linux), and [mise](https://mise.jdx.dev) tasks wrap the common commands.
+Dotfiles for macOS and NixOS, themed with Catppuccin Mocha. Packages and the dotfile symlinks are managed by a Nix flake (nix-darwin + Home Manager on macOS, NixOS + Home Manager on Linux), and [just](https://just.systems) recipes wrap the common commands.
 
 ## Layout
 
@@ -32,7 +32,7 @@ Everything is Catppuccin Mocha, written directly in each tool's config: starship
 
 ## Prerequisites
 
-- Git and [mise](https://mise.jdx.dev) (on macOS, mise comes from the flake)
+- Git
 - macOS: [Determinate Nix](https://determinate.systems/nix-installer) and [Homebrew](https://brew.sh) (nix-darwin installs casks through it)
 
 ## Installation
@@ -42,26 +42,25 @@ Everything is Catppuccin Mocha, written directly in each tool's config: starship
    ```sh
    git clone --recursive git@github.com:hlaclau/dotfiles.git ~/dotfiles
    cd ~/dotfiles
-   mise trust
    ```
 
-2. Install packages and link the dotfiles. On macOS this applies the flake (first run: `sudo nix run nix-darwin/master#darwin-rebuild -- switch --flake ~/dotfiles#macbook`, afterwards `mise run install`). Existing symlinks or files in the way make Home Manager stop, so remove them first. On NixOS it runs `nixos-rebuild` (see below):
+2. Install packages and link the dotfiles. On macOS this applies the flake (first run: `sudo nix run nix-darwin/master#darwin-rebuild -- switch --flake ~/dotfiles#macbook`, afterwards `just switch`). Existing symlinks or files in the way make Home Manager stop, so remove them first. On NixOS, the first run is `sudo nixos-rebuild switch --flake ~/dotfiles#nixos`; `just` is available after that:
 
    ```sh
-   mise run install
+   just switch
    ```
 
 3. Fetch the submodules:
 
    ```sh
-   mise run submodules
+   just submodules
    ```
 
 ## NixOS
 
-`nixosConfigurations.nixos` (`nix/hosts/nixos`) is the whole desktop: system config in `configuration.nix`, the same home-manager modules as the other hosts (`common.nix`, `linux.nix` and `linux-desktop.nix`), dotfiles linked by `dotfiles.nix`. `mise run nix:build` builds it, `mise run nix:switch` applies it.
+`nixosConfigurations.nixos` (`nix/hosts/nixos`) is the whole desktop: system config in `configuration.nix`, the same home-manager modules as the other hosts (`common.nix`, `linux.nix` and `linux-desktop.nix`), dotfiles linked by `dotfiles.nix`. `just build` builds it, `just switch` applies it.
 
-**Adding a machine**: copy `nix/hosts/nixos` to `nix/hosts/<name>`, adjust `hardware-configuration.nix`, and add a `nixosConfigurations.<name>` entry in `flake.nix` (copy `nixos`). `HOST=<name> mise run nix:switch` applies it. Packages every machine shares go in `nix/modules/common.nix`, Linux desktop packages in `linux-desktop.nix`, machine specifics in the host's `configuration.nix`.
+**Adding a machine**: copy `nix/hosts/nixos` to `nix/hosts/<name>`, adjust `hardware-configuration.nix`, and add a `nixosConfigurations.<name>` entry in `flake.nix` (copy `nixos`). `HOST=<name> just switch` applies it. Packages every machine shares go in `nix/modules/common.nix`, Linux desktop packages in `linux-desktop.nix`, machine specifics in the host's `configuration.nix`.
 
 ## Hyprland desktop
 
@@ -78,22 +77,22 @@ Press `SUPER + /` for a searchable list of every keybind.
 
 Quickshell runs as a systemd user service (`home/config/systemd/user/quickshell.service`) so it comes back if it crashes: `systemctl --user restart quickshell` restarts it, `journalctl --user -u quickshell` shows its logs.
 
-## Tasks
+## Recipes
 
-Run `mise tasks` to list all available tasks.
+Run `just` to list all recipes.
 
-| Task | Description |
+| Recipe | Description |
 |------|-------------|
-| `mise run submodules` | Fetch git submodules (recursive) |
-| `mise run install` | Install packages for the current OS (on macOS: `nix:switch`) |
-| `mise run nix:switch` | Apply the Nix config (nix-darwin on macOS, nixos-rebuild on NixOS) |
-| `mise run nix:build` | Build the NixOS config without activating it |
+| `just submodules` | Fetch git submodules (recursive) |
+| `just switch` | Apply the Nix config (nix-darwin on macOS, nixos-rebuild on NixOS) |
+| `just build` | Build the NixOS config without activating it |
+| `just update` | Update flake inputs, then apply the config |
 
 ## Updating
 
 ```sh
 cd ~/dotfiles
 git pull
-mise run submodules
-mise run install
+just submodules
+just switch
 ```

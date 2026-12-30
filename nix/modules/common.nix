@@ -22,6 +22,7 @@
     gdu
     gh
     gnupg
+    just
     lazydocker
     lazygit
     mise
