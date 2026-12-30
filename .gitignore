@@ -1,3 +1,7 @@
 .DS_Store
 # OmniWM backups of rejected/migrated settings
 home/config/omniwm/settings.toml.*
+
+# direnv and git-hooks.nix
+.direnv/
+.pre-commit-config.yaml

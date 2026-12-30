@@ -16,6 +16,15 @@
       url = "github:nix-community/nix-index-database";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # Formatters behind `nix fmt`, and the git hooks
+    treefmt-nix = {
+      url = "github:numtide/treefmt-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    git-hooks = {
+      url = "github:cachix/git-hooks.nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     # Secure Boot on NixOS (signed UKIs on systemd-boot), NixOS host only.
     lanzaboote = {
       url = "github:nix-community/lanzaboote/v1.2.0";
@@ -23,11 +32,55 @@
     };
   };
 
-  outputs = { nixpkgs, home-manager, nix-darwin, lanzaboote, nix-index-database, ... }:
+  outputs =
+    {
+      self,
+      nixpkgs,
+      home-manager,
+      nix-darwin,
+      lanzaboote,
+      nix-index-database,
+      treefmt-nix,
+      git-hooks,
+      ...
+    }:
     let
       user = "niz";
+
+      # Formatting, linting and commit checks for this repo, on both hosts' systems
+      forAllSystems =
+        f:
+        nixpkgs.lib.genAttrs [ "x86_64-linux" "aarch64-darwin" ] (
+          system: f system nixpkgs.legacyPackages.${system}
+        );
+      treefmt = pkgs: (treefmt-nix.lib.evalModule pkgs ./nix/treefmt.nix).config.build.wrapper;
     in
     {
+      formatter = forAllSystems (_: treefmt);
+
+      checks = forAllSystems (
+        system: pkgs: {
+          git-hooks = git-hooks.lib.${system}.run {
+            src = ./.;
+            hooks = import ./nix/git-hooks.nix { treefmt = treefmt pkgs; };
+          };
+        }
+      );
+
+      # Entering it installs the git hooks (.envrc loads it through direnv)
+      devShells = forAllSystems (
+        system: pkgs:
+        let
+          hooks = self.checks.${system}.git-hooks;
+        in
+        {
+          default = pkgs.mkShellNoCC {
+            inherit (hooks) shellHook;
+            packages = hooks.enabledPackages;
+          };
+        }
+      );
+
       # macOS: darwin-rebuild switch --flake .#macbook
       darwinConfigurations.macbook = nix-darwin.lib.darwinSystem {
         system = "aarch64-darwin";
@@ -48,7 +101,6 @@
           }
         ];
       };
-
 
       # NixOS: sudo nixos-rebuild switch --flake .#nixos
       nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {

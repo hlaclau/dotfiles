@@ -1,0 +1,2 @@
+# Repeating a top-level key (`programs.x`, `programs.y`) is the usual NixOS module style
+disabled = ["repeated_keys"]

@@ -29,6 +29,10 @@ sudo nix run nix-darwin/master#darwin-rebuild -- switch --flake ~/dotfiles#macbo
 sudo nixos-rebuild switch --flake ~/dotfiles#nixos
 ```
 
+## Checks
+
+With direnv, run `direnv allow` once: entering the repo then installs the git hooks (formatting, linting, secret scan and Conventional Commits). `nix fmt` formats everything.
+
 ## Commands
 
 | Command | Description |
