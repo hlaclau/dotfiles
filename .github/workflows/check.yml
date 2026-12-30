@@ -1,0 +1,26 @@
+name: check
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        config:
+          - nixosConfigurations.nixos.config.system.build.toplevel
+          - darwinConfigurations.macbook.system
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: DeterminateSystems/nix-installer-action@v23
+      # Evaluation only: catches broken options and packages without building the system.
+      - run: nix eval --raw '.#${{ matrix.config }}.drvPath'
