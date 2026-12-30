@@ -33,7 +33,7 @@ hl.monitor({
 terminal    = "ghostty"
 fileManager = "thunar"
 browser     = "helium"
-chat        = "discord"
+chat        = "discord-phoenix"
 
 
 -------------------
@@ -232,7 +232,7 @@ hl.window_rule({
 hl.window_rule({ name = "browser-ws", match = { class = "^(helium|firefox)$" },     workspace = "1" })
 hl.window_rule({ name = "orca-ws",    match = { class = "^(orca)$" },              workspace = "4" })
 hl.window_rule({ name = "spotify-ws", match = { class = "^([Ss]potify)$" },           workspace = "8" })
-hl.window_rule({ name = "discord-ws", match = { class = "^(discord|vesktop)$" },   workspace = "9" })
+hl.window_rule({ name = "discord-ws", match = { class = "^(com\\.discord\\.libdiscord)$" },  workspace = "9" })
 
 hl.window_rule({ name = "t3code-translucent", match = { class = "^(com\\.t3tools\\.T3Code)$" }, opacity = "0.85 0.85" })
 hl.window_rule({ name = "obsidian-translucent", match = { class = "^(obsidian)$" }, opacity = "0.85 0.85" })
