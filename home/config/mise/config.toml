@@ -1,7 +1,7 @@
 # Global tool versions, also needed by Mason to install the Neovim language servers
 [tools]
-node = "lts"
-go = "latest"
-rust = "stable"
+node = "26"
+go = "1.26"
+rust = "1.99"
 dotnet = "10"
-terraform = "latest"
+terraform = "1.17"
