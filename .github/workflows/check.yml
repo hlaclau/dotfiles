@@ -16,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: DeterminateSystems/nix-installer-action@v23
-      # Formatting, linters and secrets hook, as defined in nix/git-hooks.nix
+      # Formatting, linters and secrets hook, as defined in git-hooks.nix
       - run: nix build --no-link --print-build-logs .#checks.x86_64-linux.git-hooks
 
   eval:

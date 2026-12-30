@@ -53,7 +53,7 @@
         nixpkgs.lib.genAttrs [ "x86_64-linux" "aarch64-darwin" ] (
           system: f system nixpkgs.legacyPackages.${system}
         );
-      treefmt = pkgs: (treefmt-nix.lib.evalModule pkgs ./nix/treefmt.nix).config.build.wrapper;
+      treefmt = pkgs: (treefmt-nix.lib.evalModule pkgs ./treefmt.nix).config.build.wrapper;
     in
     {
       formatter = forAllSystems (_: treefmt);
@@ -62,7 +62,7 @@
         system: pkgs: {
           git-hooks = git-hooks.lib.${system}.run {
             src = ./.;
-            hooks = import ./nix/git-hooks.nix { treefmt = treefmt pkgs; };
+            hooks = import ./git-hooks.nix { treefmt = treefmt pkgs; };
           };
         }
       );
