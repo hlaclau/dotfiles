@@ -81,10 +81,6 @@ hl.env("_JAVA_AWT_WM_NONREPARENTING", "1")
 -----------------------
 
 hl.config({
-    cursor = {
-        no_hardware_cursors = true,
-    },
-
     render = {
         cm_auto_hdr = 0, -- fullscreen video switching the OLED to HDR blacks the screen on NVIDIA
     },
@@ -101,7 +97,7 @@ hl.config({
         },
 
         resize_on_border = false,
-        allow_tearing    = false,
+        allow_tearing    = true, -- only for windows with an `immediate` rule
 
         layout = "dwindle",
     },
@@ -141,6 +137,7 @@ hl.config({
     },
 
     misc = {
+        vrr                      = 2, -- adaptive sync for fullscreen windows
         force_default_wallpaper  = -1,
         disable_hyprland_logo    = false,
         disable_splash_rendering = true,
@@ -234,15 +231,15 @@ hl.window_rule({
 -- Pin apps to their own workspace
 hl.window_rule({ name = "browser-ws", match = { class = "^(helium|firefox)$" },     workspace = "1" })
 hl.window_rule({ name = "orca-ws",    match = { class = "^(orca)$" },              workspace = "4" })
-hl.window_rule({ name = "spotify-ws", match = { class = "^(Spotify)$" },           workspace = "8" })
+hl.window_rule({ name = "spotify-ws", match = { class = "^([Ss]potify)$" },           workspace = "8" })
 hl.window_rule({ name = "discord-ws", match = { class = "^(discord|vesktop)$" },   workspace = "9" })
 
 hl.window_rule({ name = "t3code-translucent", match = { class = "^(com\\.t3tools\\.T3Code)$" }, opacity = "0.85 0.85" })
-hl.window_rule({ name = "obsidian-translucent", match = { class = "^(md\\.obsidian\\.Obsidian)$" }, opacity = "0.85 0.85" })
+hl.window_rule({ name = "obsidian-translucent", match = { class = "^(obsidian)$" }, opacity = "0.85 0.85" })
 hl.window_rule({ name = "vscode-translucent", match = { class = "^([Cc]ode|com\\.microsoft\\.VSCode)$" }, opacity = "0.85 0.85" })
 
 -- CS2 always opens fullscreen
-hl.window_rule({ name = "cs2-fullscreen", match = { class = "^(cs2)$" }, fullscreen = true })
+hl.window_rule({ name = "cs2-fullscreen", match = { class = "^(cs2)$" }, fullscreen = true, immediate = true })
 
 -- Drop-down terminal: the scratch workspace spawns one when opened empty
 hl.on("workspace.created", function(ws)
