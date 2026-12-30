@@ -55,6 +55,9 @@ eval "$(starship init zsh)"
 # Initialize zoxide (smart cd)
 eval "$(zoxide init zsh)"
 
+# Load per-project environments
+eval "$(direnv hook zsh)"
+
 # =============================================================================
 #                               SHELL APPEARANCE
 # =============================================================================
@@ -105,19 +108,23 @@ export FZF_ALT_C_OPTS="--preview 'eza --long --color=always --icons=always --git
 #                               ALIASES
 # =============================================================================
 
-# Modern replacements for standard commands
-alias ls="eza --color=always --icons=always -a"
-alias ll="eza --long --color=always --icons=always --git -a"
+# Coding agents load these aliases into their own shell: skip them there,
+# so ls, cd and vim behave as their commands expect
+if [[ -z $CLAUDECODE ]]; then
+  # Modern replacements for standard commands
+  alias ls="eza --color=always --icons=always -a"
+  alias ll="eza --long --color=always --icons=always --git -a"
 
-alias cd="z"
-alias n="nvim"
-alias g="git"
-alias vi="nvim"
-alias vim="nvim"
+  alias cd="z"
+  alias n="nvim"
+  alias g="git"
+  alias vi="nvim"
+  alias vim="nvim"
 
-alias glog='git log --oneline --graph --all'
+  alias glog='git log --oneline --graph --all'
 
-alias lg="lazygit"
+  alias lg="lazygit"
+fi
 
 repo() {
   gh repo view --web
@@ -143,7 +150,7 @@ alias reload="source ~/.zshrc"
 # =============================================================================
 
 # Show fastfetch only in interactive shells
-if [[ $- == *i* ]]; then
+if [[ $- == *i* && -z $CLAUDECODE ]]; then
   fastfetch
 fi
 
