@@ -9,7 +9,6 @@ if [[ ":$FPATH:" != *":$HOME/.zsh/completions:"* ]]; then export FPATH="$HOME/.z
 export PATH="$HOME/.cargo/bin:$PATH"
 
 # Add Go binaries to PATH
-export PATH=$PATH:$HOME/.local/opt/go/bin
 export PATH=$PATH:$HOME/go/bin
 
 # Platform-specific setup (PNPM_HOME, plugin paths, aliases, ...) from home/platform/darwin or home/platform/linux
@@ -66,9 +65,6 @@ eval "$(starship init zsh)"
 
 # Initialize zoxide (smart cd)
 eval "$(zoxide init zsh)"
-
-# Load envman if available
-[ -s "$HOME/.config/envman/load.sh" ] && source "$HOME/.config/envman/load.sh"
 
 # =============================================================================
 #                               SHELL APPEARANCE

@@ -9,7 +9,6 @@
 export PATH="$HOME/.cargo/bin:$PATH"
 
 # Add Go binaries to PATH
-export PATH=$PATH:$HOME/.local/opt/go/bin
 export PATH=$PATH:$HOME/go/bin
 
 # Platform-specific setup (PNPM_HOME, aliases, ...) from home/platform/linux
@@ -50,9 +49,6 @@ eval "$(starship init bash)"
 
 # Initialize zoxide (smart cd)
 eval "$(zoxide init bash)"
-
-# Load envman if available
-[ -s "$HOME/.config/envman/load.sh" ] && source "$HOME/.config/envman/load.sh"
 
 # =============================================================================
 #                               FZF CONFIGURATION
