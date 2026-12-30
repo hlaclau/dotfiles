@@ -10,7 +10,7 @@ submodules:
 
 # Apply the Nix config: nix-darwin on macOS, nixos-rebuild on NixOS
 switch:
-    {{ if os() == "macos" { "sudo darwin-rebuild switch --flake .#macbook" } else { "sudo nixos-rebuild switch --flake .#" + host } }}
+    {{ if os() == "macos" { "sudo darwin-rebuild switch --flake .#macbook" } else { "nh os switch . -H " + host } }}
 
 # Build the NixOS config without activating it
 build:

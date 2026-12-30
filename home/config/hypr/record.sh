@@ -7,6 +7,7 @@ set -u
 state="${XDG_RUNTIME_DIR:-/tmp}/recording-start"
 
 if pid=$(pgrep -x wf-recorder); then
+  # shellcheck disable=SC2086 # one argument per running recorder
   kill -INT $pid # SIGINT: wf-recorder finalizes the file
   exit 0
 fi

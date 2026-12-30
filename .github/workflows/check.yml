@@ -10,6 +10,13 @@ permissions:
   contents: read
 
 jobs:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - run: shellcheck home/local/bin/* home/config/hypr/record.sh
+
   eval:
     runs-on: ubuntu-latest
     timeout-minutes: 20
