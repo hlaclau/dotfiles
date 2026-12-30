@@ -24,7 +24,7 @@ macOS is the source of truth: when both systems configure the same tool, the mac
 
 ## Theme
 
-Everything is Catppuccin Mocha, written directly in each tool's config: starship, lazygit, fzf (`home/zshrc`, `home/bashrc`), ghostty, bat, btop, yazi (`flavors/catppuccin-mocha.yazi`), neovim, quickshell (`Theme.qml`), hyprland, hyprlock, Kvantum (`catppuccin-mocha-mauve`) and GTK (Adwaita recolored in `gtk-3.0/gtk.css` and `gtk-4.0/gtk.css`, no GTK theme package needed; icons are Papirus-Dark). The exception is fastfetch, which shows the OS logo in the Nix blues.
+Everything is Catppuccin Mocha, written directly in each tool's config: starship, lazygit, fzf (`home/zshrc`, `home/bashrc`), ghostty, bat, btop, yazi (`flavors/catppuccin-mocha.yazi`), neovim, quickshell (`Theme.qml`), hyprland, hyprlock, Kvantum (`catppuccin-mocha-mauve`) and GTK (Adwaita recolored in `gtk-3.0/gtk.css` and `gtk-4.0/gtk.css`, no GTK theme package needed; icons are Papirus-Dark). The exception is fastfetch: a Homura Akemi text palette, with the OS logo in the Nix blues.
 
 ## Neovim
 
