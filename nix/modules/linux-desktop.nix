@@ -2,7 +2,51 @@
 # NVIDIA, fonts, portals, bluetooth...) live in nix/hosts/nixos/configuration.nix.
 # Packages shared with macOS are in common.nix.
 { pkgs, ... }:
+let
+  # Monthly cleanup of caches and old tool versions; everything here can be downloaded or rebuilt
+  clean-caches = pkgs.writeShellApplication {
+    name = "clean-caches";
+    runtimeInputs = with pkgs; [ coreutils findutils mise uv ];
+    text = ''
+      mise prune --yes || echo "mise prune failed" >&2
+      uv cache prune || echo "uv cache prune failed" >&2
+      rm -rf "$HOME/.npm/_cacache" "$HOME/.bun/install/cache" "$HOME/.cache/node-gyp"
+
+      # npx packages and Cargo build output with nothing written for 30 days
+      for dir in "$HOME"/.npm/_npx/* "$HOME"/.cargo/build/*; do
+        if [ -d "$dir" ] && [ -z "$(find "$dir" -newermt '30 days ago' -print -quit)" ]; then
+          rm -rf "$dir"
+        fi
+      done
+
+      # Codex keeps every release it has installed: drop all but the current one
+      for pkg in "$HOME"/.codex/packages/*/; do
+        current=$(readlink -f "$pkg/current") || continue
+        [ -d "$current" ] || continue
+        for release in "$pkg"releases/*; do
+          [ "$(readlink -f "$release")" = "$current" ] || rm -rf "$release"
+        done
+      done
+    '';
+  };
+in
 {
+  systemd.user.services.clean-caches = {
+    Unit.Description = "Clean caches and old tool versions";
+    Service = {
+      Type = "oneshot";
+      ExecStart = "${clean-caches}/bin/clean-caches";
+    };
+  };
+  systemd.user.timers.clean-caches = {
+    Unit.Description = "Monthly cache cleanup";
+    Timer = {
+      OnCalendar = "monthly";
+      Persistent = true; # run at next login if the machine was off
+    };
+    Install.WantedBy = [ "timers.target" ];
+  };
+
   home.packages = with pkgs; [
     # CLI
     jq
