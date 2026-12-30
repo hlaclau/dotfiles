@@ -5,7 +5,6 @@
 {
   home.packages = with pkgs; [
     # CLI
-    git
     jq
     wget
     tmux

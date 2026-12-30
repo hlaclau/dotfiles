@@ -2,7 +2,7 @@
 # Packages here; the dotfile symlinks live in ./dotfiles.nix.
 { pkgs, lib, user, ... }:
 {
-  imports = [ ./dotfiles.nix ];
+  imports = [ ./dotfiles.nix ./git.nix ];
 
   home.username = user;
   home.homeDirectory = lib.mkDefault (
