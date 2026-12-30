@@ -31,12 +31,13 @@ sudo nixos-rebuild switch --flake ~/dotfiles#nixos
 
 ## Checks
 
-With direnv, run `direnv allow` once: entering the repo then installs the git hooks (formatting, linting, secret scan and Conventional Commits). `nix fmt` formats everything.
+Run `just setup` once per clone. It installs the git hooks (formatting, linting, secret scan and Conventional Commits) and lets direnv keep them up to date. `nix fmt` formats everything.
 
 ## Commands
 
 | Command | Description |
 |---------|-------------|
+| `just setup` | Install the git hooks and allow direnv |
 | `just switch` | Apply the Nix config |
 | `just build` | Build the NixOS config without applying it |
 | `just update` | Update flake inputs, then apply |

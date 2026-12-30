@@ -4,6 +4,11 @@ host := env("HOST", "nixos")
 _default:
     @just --list
 
+# Once per clone: install the git hooks and let direnv load the dev shell
+setup:
+    nix develop -c true
+    direnv allow
+
 # Fetch git submodules (wallpapers)
 submodules:
     git submodule update --init --recursive
