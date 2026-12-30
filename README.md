@@ -6,10 +6,10 @@ Dotfiles for macOS and NixOS, themed with Catppuccin Mocha. Packages and the dot
 
 ```
 home/config/      every app config, linked to ~/.config/<app>: nvim, ghostty, starship, lazygit, fastfetch, btop, bat, mpv, yazi, mise, omniwm (mac), hypr, quickshell, qt6ct, Kvantum, systemd
-home/platform/    per-OS files linked file by file: darwin/ and linux/ (ghostty and shell platform files, Linux ~/.local)
+home/platform/    per-OS files linked file by file: darwin/ and linux/ (ghostty and shell platform files)
 home/local/       scripts linked into ~/.local/bin
 home/zshrc (macOS), home/bashrc + home/bash_profile (Linux), home/ideavimrc   linked to ~/.zshrc, ~/.bashrc, ~/.bash_profile and ~/.ideavimrc
-nix/              flake modules (nix/modules: common, git, darwin, linux, linux-desktop) and the hosts (nix/hosts/mac, nix/hosts/nixos)
+nix/              flake modules (nix/modules: common, git, darwin, linux-desktop) and the hosts (nix/hosts/mac, nix/hosts/nixos)
 wallpapers/       wallpapers submodule
 ```
 
@@ -58,7 +58,7 @@ Everything is Catppuccin Mocha, written directly in each tool's config: starship
 
 ## NixOS
 
-`nixosConfigurations.nixos` (`nix/hosts/nixos`) is the whole desktop: system config in `configuration.nix`, the same home-manager modules as the other hosts (`common.nix`, `linux.nix` and `linux-desktop.nix`), dotfiles linked by `dotfiles.nix`. `just build` builds it, `just switch` applies it.
+`nixosConfigurations.nixos` (`nix/hosts/nixos`) is the whole desktop: system config in `configuration.nix`, the same home-manager modules as the other hosts (`common.nix` and `linux-desktop.nix`), dotfiles linked by `dotfiles.nix`. `just build` builds it, `just switch` applies it.
 
 **Adding a machine**: copy `nix/hosts/nixos` to `nix/hosts/<name>`, adjust `hardware-configuration.nix`, and add a `nixosConfigurations.<name>` entry in `flake.nix` (copy `nixos`). `HOST=<name> just switch` applies it. Packages every machine shares go in `nix/modules/common.nix`, Linux desktop packages in `linux-desktop.nix`, machine specifics in the host's `configuration.nix`.
 

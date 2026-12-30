@@ -59,7 +59,6 @@
             home-manager.extraSpecialArgs = { inherit user; };
             home-manager.users.${user}.imports = [
               ./nix/modules/common.nix
-              ./nix/modules/linux.nix
               ./nix/modules/linux-desktop.nix
             ];
           }
