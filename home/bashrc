@@ -103,7 +103,6 @@ alias glog='git log --oneline --graph --all'
 
 alias lg="lazygit"
 
-alias pr="~/scripts/pullrequest.sh"
 
 repo() {
   gh repo view --web
