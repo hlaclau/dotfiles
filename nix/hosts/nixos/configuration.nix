@@ -5,7 +5,18 @@
 
   system.stateVersion = "25.05";
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nix.settings.auto-optimise-store = true;
   nixpkgs.config.allowUnfree = true;
+
+  # Weekly garbage collection of old generations
+  programs.nh = {
+    enable = true;
+    flake = "/home/${user}/dotfiles";
+    clean = {
+      enable = true;
+      extraArgs = "--keep-since 2w --keep 10";
+    };
+  };
 
   networking.hostName = "nixos";
   networking.networkmanager.enable = true;
