@@ -33,6 +33,10 @@
     nwg-look
     (tesseract.override { enableLanguages = [ "eng" "fra" ]; })
 
+    spotify
+    obsidian
+    mangohud # launch option: mangohud %command%
+
     # hyprland ecosystem
     quickshell
     hypridle

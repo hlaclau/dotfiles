@@ -11,6 +11,11 @@
       url = "github:nix-darwin/nix-darwin";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # Prebuilt nix-index database, for comma
+    nix-index-database = {
+      url = "github:nix-community/nix-index-database";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     # Secure Boot on NixOS (signed UKIs on systemd-boot), NixOS host only.
     lanzaboote = {
       url = "github:nix-community/lanzaboote/v1.2.0";
@@ -18,7 +23,7 @@
     };
   };
 
-  outputs = { nixpkgs, home-manager, nix-darwin, lanzaboote, ... }:
+  outputs = { nixpkgs, home-manager, nix-darwin, lanzaboote, nix-index-database, ... }:
     let
       user = "niz";
     in
@@ -36,6 +41,7 @@
             home-manager.backupFileExtension = "hm-bak";
             home-manager.extraSpecialArgs = { inherit user; };
             home-manager.users.${user}.imports = [
+              nix-index-database.homeModules.nix-index
               ./nix/modules/common.nix
               ./nix/modules/darwin.nix
             ];
@@ -58,6 +64,7 @@
             home-manager.backupFileExtension = "hm-bak";
             home-manager.extraSpecialArgs = { inherit user; };
             home-manager.users.${user}.imports = [
+              nix-index-database.homeModules.nix-index
               ./nix/modules/common.nix
               ./nix/modules/linux-desktop.nix
             ];

@@ -6,7 +6,7 @@
   boot.kernelModules = [ "kvm-intel" ];
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
 
-  fileSystems."/" = { device = "/dev/disk/by-label/nixos"; fsType = "btrfs"; };
+  fileSystems."/" = { device = "/dev/disk/by-label/nixos"; fsType = "btrfs"; options = [ "noatime" "compress=zstd:1" ]; };
   fileSystems."/boot" = { device = "/dev/disk/by-label/NIXBOOT"; fsType = "vfat"; options = [ "fmask=0022" "dmask=0022" ]; };
 
   # Existing data partition: mounted by UUID, never reformatted.

@@ -51,7 +51,7 @@
     isNormalUser = true;
     uid = 1000;
     group = user;
-    extraGroups = [ "wheel" "networkmanager" "docker" "video" "input" ];
+    extraGroups = [ "wheel" "networkmanager" "docker" "video" "input" "gamemode" ];
   };
   # Completions of the packages in the per-user profile
   environment.pathsToLink = [ "/share/bash-completion" ];
@@ -107,12 +107,6 @@
     "d /usr/share 0755 root root -"
     "L+ /usr/share/unicode - - - - ${pkgs.unicode-emoji}/share/unicode"
   ];
-  # btrfs snapshots of /home (replaces snapper on /): remove if you don't want them.
-  services.snapper.configs.home = {
-    SUBVOLUME = "/home";
-    TIMELINE_CREATE = true;
-    TIMELINE_CLEANUP = true;
-  };
   services.displayManager.sddm = {
     enable = true;
     wayland.enable = true;
@@ -130,6 +124,20 @@
   services.printing.enable = true;
   virtualisation.docker.enable = true;
   services.fstrim.enable = true;
+  # Monthly checksum verification of both btrfs filesystems
+  services.btrfs.autoScrub = {
+    enable = true;
+    fileSystems = [ "/" "/home" ];
+  };
+  services.fwupd.enable = true; # firmware updates: fwupdmgr
+
+  # Gaming. The Steam module also enables 32-bit graphics libraries.
+  programs.steam = {
+    enable = true;
+    gamescopeSession.enable = true;
+    extraCompatPackages = [ pkgs.proton-ge-bin ];
+  };
+  programs.gamemode.enable = true; # launch option: gamemoderun %command%
 
   # nix-ld lets foreign binaries (venvs, ~/.local/bin leftovers from Arch) run.
   programs.nix-ld.enable = true;

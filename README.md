@@ -60,6 +60,8 @@ Everything is Catppuccin Mocha, written directly in each tool's config: starship
 
 `nixosConfigurations.nixos` (`nix/hosts/nixos`) is the whole desktop: system config in `configuration.nix`, the same home-manager modules as the other hosts (`common.nix` and `linux-desktop.nix`), dotfiles linked by `dotfiles.nix`. `just build` builds it, `just switch` applies it.
 
+**Gaming**: Steam (with Proton-GE and a gamescope session), GameMode and MangoHud. Per-game launch options: `gamemoderun mangohud %command%`.
+
 **Adding a machine**: copy `nix/hosts/nixos` to `nix/hosts/<name>`, adjust `hardware-configuration.nix`, and add a `nixosConfigurations.<name>` entry in `flake.nix` (copy `nixos`). `HOST=<name> just switch` applies it. Packages every machine shares go in `nix/modules/common.nix`, Linux desktop packages in `linux-desktop.nix`, machine specifics in the host's `configuration.nix`.
 
 ## Hyprland desktop

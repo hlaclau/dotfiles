@@ -11,10 +11,25 @@
   home.stateVersion = "25.05";
   programs.home-manager.enable = true;
 
+  # Per-project environments from a flake.nix or .envrc; the shell hooks are in bashrc and zshrc
+  programs.direnv = {
+    enable = true;
+    nix-direnv.enable = true;
+  };
+  # `, <command>` runs a program from nixpkgs without installing it
+  programs.nix-index-database.comma.enable = true;
+  programs.delta = {
+    enable = true;
+    enableGitIntegration = true;
+    options.navigate = true;
+  };
+
   home.packages = with pkgs; [
     atuin
     bat
     btop
+    claude-code
+    codex
     eza
     fastfetch
     fd
@@ -28,6 +43,7 @@
     mise
     mpv
     neovim
+    proton-pass-cli
     ripgrep
     rtk
     starship
