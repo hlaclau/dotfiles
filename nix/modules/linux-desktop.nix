@@ -15,7 +15,6 @@
     vips
     ffmpegthumbnailer
     cava
-    spicetify-cli
 
     # terminal / apps
     ghostty

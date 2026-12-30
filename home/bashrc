@@ -131,4 +131,3 @@ alias reload="source ~/.bashrc"
 export PATH="$HOME/.dotnet/tools:$PATH"
 export PATH="$HOME/.local/bin:$PATH"
 
-[ -d "$HOME/.spicetify" ] && export PATH=$PATH:$HOME/.spicetify
